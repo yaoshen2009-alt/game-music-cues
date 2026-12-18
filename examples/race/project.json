@@ -1,0 +1,95 @@
+{
+  "title": "霓虹终点",
+  "bpm": 150,
+  "beatsPerBar": 4,
+  "firstBeatSec": 0,
+  "loopBeats": 16,
+  "initial": "grid",
+  "stems": [
+    {
+      "id": "engine",
+      "file": "engine.wav"
+    },
+    {
+      "id": "neon",
+      "file": "neon.wav"
+    },
+    {
+      "id": "boost",
+      "file": "boost.wav"
+    }
+  ],
+  "states": [
+    {
+      "id": "grid",
+      "label": "巡航",
+      "gains": {
+        "engine": 0.8,
+        "neon": 0.52,
+        "boost": 0
+      }
+    },
+    {
+      "id": "sprint",
+      "label": "冲刺",
+      "gains": {
+        "engine": 1,
+        "neon": 1,
+        "boost": 1
+      }
+    },
+    {
+      "id": "finish",
+      "label": "冲线",
+      "gains": {
+        "engine": 0.35,
+        "neon": 1,
+        "boost": 0.18
+      }
+    }
+  ],
+  "rules": [
+    {
+      "event": "开启冲刺",
+      "from": "*",
+      "to": "sprint",
+      "grid": "bar",
+      "delayBeats": 0,
+      "fadeBeats": 0.5
+    },
+    {
+      "event": "收油",
+      "from": "*",
+      "to": "grid",
+      "grid": "bar",
+      "delayBeats": 0,
+      "fadeBeats": 0.5
+    },
+    {
+      "event": "冲线",
+      "from": "*",
+      "to": "finish",
+      "grid": "beat",
+      "delayBeats": 0,
+      "fadeBeats": 1
+    }
+  ],
+  "events": [
+    {
+      "at": 1.1,
+      "event": "开启冲刺"
+    },
+    {
+      "at": 1.3,
+      "event": "收油"
+    },
+    {
+      "at": 2.35,
+      "event": "开启冲刺"
+    },
+    {
+      "at": 4.19,
+      "event": "冲线"
+    }
+  ]
+}

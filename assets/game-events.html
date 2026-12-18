@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>游戏事件接入验证 · 随行配乐</title>
+<style>*{box-sizing:border-box}body{background:#112525;color:#ebf2e7;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:860px;margin:5vh auto;padding:0 20px}h1{line-height:1.2}button{font:inherit;background:#cee4b3;border:0;color:#152e25;border-radius:7px;padding:9px 15px;margin:4px;cursor:pointer}button:disabled{opacity:.45}#events{padding:15px 0}pre{white-space:pre-wrap;background:#0b1a1a;border-radius:9px;padding:16px;min-height:8em}small{color:#bed2c9}</style>
+<h1>游戏事件接入验证</h1><p id="level"></p><p>启动后按真实游玩节奏触发事件，再保存本轮记录。将记录导入工作台，可以对同一轮操作重放 A、B 两版配乐。</p>
+<button id="start">启动配乐</button><button id="save" disabled>保存本轮事件</button><button id="stop" disabled>停止</button><div id="events"></div><small>实时调度记录</small><pre id="log" role="status">等待启动</pre>
+<script src="director.js"></script><script src="runtime.js"></script><script src="bank.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id),bank=GameCueBank,buttons=[],lines=[];
+const labels={event:"收到事件",cancelled:"撤销",applied:"声部变化",scheduled:"排定",ignored:"忽略",expired:"未到时"};
+const music=new GameCueAudio(bank,item=>{
+  lines.push(item.at.toFixed(3)+" s  "+(labels[item.status]||item.status)+"  "+(item.ruleId||bank.eventLabels[item.event]||item.event));
+  $("log").textContent=lines.slice(-9).join("\n");
+});
+$("level").textContent=bank.project.name;
+for(const event of new Set(bank.project.rules.flatMap(r=>[r.event,...r.cancelOn||[]]))){
+  const b=document.createElement("button");b.textContent=bank.eventLabels[event]||event;b.disabled=true;b.onclick=()=>music.emit(event);
+  $("events").append(b);buttons.push(b);
+}
+function controls(on){$("start").disabled=on;$("stop").disabled=!on;$("save").disabled=!on;buttons.forEach(b=>b.disabled=!on);}
+$("start").onclick=async()=>{try{$("start").disabled=true;await music.start();lines.length=0;$("log").textContent="已启动，请触发一个游戏事件。";controls(true);}catch(e){$("log").textContent=e.message;controls(false);}};
+$("stop").onclick=()=>{music.stop();controls(false);$("log").textContent="已停止。";};
+$("save").onclick=()=>{const data=JSON.stringify(music.recording(),null,2);const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="游戏实录.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+</script></html>

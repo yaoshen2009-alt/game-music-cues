@@ -1,0 +1,42 @@
+{
+  "title": "石室回声",
+  "brief": "机关解开后原定进入钟声，但角色正要开口。对白期间为人声留空间，最后一个字落下后在新小节放回主题。",
+  "audio": "puzzle.score.json",
+  "baseline": "puzzle.a.json",
+  "project": "puzzle.b.json",
+  "take": "puzzle.take.json",
+  "eventLabels": {
+    "touch": "触碰机关",
+    "wrong": "机关复位",
+    "solved": "解开机关",
+    "lineStart": "角色开口",
+    "lineEnd": "对白结束",
+    "exit": "离开石室"
+  },
+  "checks": [
+    {
+      "label": "对白中主题保持低于 25%",
+      "type": "ceiling",
+      "track": "theme",
+      "from": 3.5,
+      "to": 5.1,
+      "max": 0.25
+    },
+    {
+      "label": "对白中钟声保持低于 10%",
+      "type": "ceiling",
+      "track": "color",
+      "from": 3.5,
+      "to": 5.1,
+      "max": 0.1
+    },
+    {
+      "label": "对白后钟声在 6 秒新小节回归",
+      "type": "cue",
+      "track": "color",
+      "at": 6,
+      "target": 0.92,
+      "tolerance": 0.002
+    }
+  ]
+}

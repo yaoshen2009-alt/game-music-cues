@@ -1,0 +1,39 @@
+{
+  "title": "雾港追逐",
+  "brief": "守卫短暂发现玩家时只进低音。持续暴露两秒才进鼓，追逐中脱险则让鼓踩拍退场。",
+  "audio": "chase.score.json",
+  "baseline": "chase.a.json",
+  "project": "chase.b.json",
+  "take": "chase.take.json",
+  "eventLabels": {
+    "spotted": "被守卫发现",
+    "hidden": "躲入掩体",
+    "escaped": "成功脱险"
+  },
+  "checks": [
+    {
+      "label": "短暂暴露期间，鼓保持静音",
+      "type": "ceiling",
+      "track": "drums",
+      "from": 1,
+      "to": 2.2,
+      "max": 0.001
+    },
+    {
+      "label": "长追逐在 6.5 秒进鼓",
+      "type": "cue",
+      "track": "drums",
+      "at": 6.5,
+      "target": 0.94,
+      "tolerance": 0.002
+    },
+    {
+      "label": "脱险在 10.5 秒开始退鼓",
+      "type": "cue",
+      "track": "drums",
+      "at": 10.5,
+      "target": 0,
+      "tolerance": 0.002
+    }
+  ]
+}

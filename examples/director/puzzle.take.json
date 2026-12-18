@@ -1,0 +1,30 @@
+{
+  "name": "石室回声试玩记录",
+  "duration": 10,
+  "events": [
+    {
+      "at": 0.4,
+      "event": "touch"
+    },
+    {
+      "at": 1.1,
+      "event": "wrong"
+    },
+    {
+      "at": 2.6,
+      "event": "solved"
+    },
+    {
+      "at": 3.2,
+      "event": "lineStart"
+    },
+    {
+      "at": 5.1,
+      "event": "lineEnd"
+    },
+    {
+      "at": 7.7,
+      "event": "exit"
+    }
+  ]
+}

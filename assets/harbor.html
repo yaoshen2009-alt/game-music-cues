@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜航灯塔 · 随行配乐</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 "Microsoft YaHei","Segoe UI",sans-serif;background:#0d191f;color:#f3f0e6}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 32px,1000px);margin:clamp(14px,4vh,36px) auto}
+header,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:18px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:.06em;margin:0}p{margin:3px 0;color:#acc2c6}
+#now{display:flex;align-items:center;gap:9px;font-weight:650}#now:before{content:"";width:10px;height:10px;border-radius:100%;background:#ffcd83}
+canvas{width:100%;height:auto;display:block;border:1px solid #526773;border-radius:12px;background:#0a1e2c;touch-action:manipulation}
+.bar{margin-top:12px}button,.file{font:inherit;color:inherit;border-radius:8px;border:1px solid #577582;background:#18323c;padding:7px 16px;cursor:pointer}
+button.primary{background:#ffcf8e;border-color:#ffcf8e;color:#132530;font-weight:700}button:focus-visible,label:focus-within,canvas:focus-visible{outline:3px solid #ffcf8e}
+button:disabled{opacity:.5;cursor:default}.file{position:relative}.file input{inset:0;opacity:0;position:absolute;width:100%;cursor:pointer}
+.actions,.tune{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tune{font-size:14px}.tune input{width:105px;accent-color:#ffcd83}
+footer{border-top:1px solid #334b53;margin-top:13px;padding:11px 0;font-size:14px;color:#b6c9ca}
+@media(max-width:640px){main{width:calc(100% - 18px)}.tune{gap:6px}.file{padding:5px 9px}}
+</style><main>
+<header><div><h1>夜航灯塔</h1><p>穿过风暴驶到灯塔。途中触碰浮标，可以听见发现提示音。</p></div><div id="now" role="status">等待启航</div></header>
+<canvas id="sea" width="960" height="380" tabindex="0" aria-label="可玩海图。方向键控制小船，也可以点击水面目的地。"></canvas>
+<div class="bar"><div class="actions"><button id="sail" class="primary">启航</button><button id="stop" disabled>靠岸停止</button></div>
+<div class="tune"><label for="mix">编配强度 <output id="pct">100%</output></label><input type="range" id="mix" min="0" max="100" value="100"><label class="file">载入调音参数<input id="settings" aria-label="载入调音参数" type="file" accept=".json,application/json"></label></div></div>
+<footer><span>方向键或 WASD 驾驶 · 点击水面设航点</span><span id="log" role="status">启航后，游戏事件将驱动配乐。</span></footer>
+</main><script>__DEMO_PLAYER__</script><script>__DEMO_DATA__</script><script>
+"use strict";
+const sea=document.querySelector("#sea"), c=sea.getContext("2d"), $=id=>document.getElementById(id);
+const W=960,H=380;
+const score=GameMusicScore, music=new GameMusicPlayer(score,score.settings);
+$("mix").value=Math.round(music.getSettings().intensity*100);$("pct").textContent=$("mix").value+"%";
+const names={original:"原曲",stealth:"静航",chase:"风暴追逐",victory:"到港凯旋"};
+const boat={x:91,y:212,angle:0}, buoy={x:270,y:205}, port={x:854,y:202};
+const keys=new Set();let destination=null,active=false,found=false,arrived=false,desired="stealth",last=0,generation=0;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function note(s){$("log").textContent=s}
+function circle(x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function poly(vertices,fill){c.fillStyle=fill;c.beginPath();for(let i=0;i<vertices.length;i++)i?c.lineTo(...vertices[i]):c.moveTo(...vertices[i]);c.closePath();c.fill()}
+function stroke(vertices,color,width){c.strokeStyle=color;c.lineWidth=width;c.beginPath();vertices.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke()}
+function star(x,y,r,color){const pts=[];for(let i=0;i<8;i++){const a=i*Math.PI/4;pts.push([x+Math.cos(a)*(i%2?r*.32:r),y+Math.sin(a)*(i%2?r*.32:r)])}poly(pts,color)}
+function caption(name,x,y,color="#b8d4d7"){c.font='bold 16px "Microsoft YaHei",sans-serif';c.fillStyle=color;c.textAlign="center";c.fillText(name,x,y)}
+function storm(x){return x>=393&&x<671}
+function draw(t) {
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#1c4050");g.addColorStop(.57,"#123749");g.addColorStop(1,"#244755");c.fillStyle=g;c.fillRect(0,0,W,H);
+  const mist=c.createLinearGradient(368,0,699,0);mist.addColorStop(0,"#59698700");mist.addColorStop(.25,"#515c794d");mist.addColorStop(.75,"#514e7359");mist.addColorStop(1,"#51527100");c.fillStyle=mist;c.fillRect(368,0,331,H);
+  for(let i=0;i<160;i++){const x=(i*181)%W,y=(i*53+Math.sin(i*1.7)*12+H)%H;
+    const shift=reduced?0:Math.sin(t*.6+i)*4;stroke([[x+shift,y],[x+6+shift,y-1],[x+14+shift,y]],"rgba(170,209,211,.17)",1)}
+  for(let i=0;i<50;i++){const h=(i*73+(reduced?0:t*42))%(H+32)-16,x=399+(i*47)%263;stroke([[x,h],[x-4,h+9]],"rgba(197,211,233,.42)",1.3)}
+  poly([[0,40],[63,48],[103,65],[142,47],[180,73],[206,79],[237,61],[274,72],[309,43],[340,43],[366,16],[386,0],[0,0]],"#21373b");
+  stroke([[0,40],[63,48],[103,65],[142,47],[180,73],[206,79],[237,61],[274,72],[309,43],[340,43],[366,16]],"#839795",2);
+  poly([[0,316],[39,300],[87,318],[120,302],[161,338],[194,332],[211,351],[254,363],[271,380],[0,380]],"#263e3e");
+  poly([[744,380],[789,345],[807,352],[823,330],[867,331],[904,297],[932,305],[960,278],[960,380]],"#2e4745");
+  c.strokeStyle="#b3c7bf85";c.lineWidth=2;c.setLineDash([4,9]);c.beginPath();c.moveTo(84,213);c.bezierCurveTo(235,241,235,184,322,208);c.bezierCurveTo(497,240,614,170,854,202);c.stroke();c.setLineDash([]);
+  const light=c.createRadialGradient(port.x+18,port.y-36,1,port.x+18,port.y-36,112);
+  light.addColorStop(0,"#ffe6a699");light.addColorStop(1,"#f4d08800");c.fillStyle=light;c.beginPath();c.moveTo(port.x+18,port.y-36);c.arc(port.x+18,port.y-36,112,2.8,3.21);c.closePath();c.fill();
+  poly([[833,216],[845,196],[866,189],[890,195],[908,216],[880,221],[851,220]],"#506663");
+  poly([[861,197],[866,163],[878,163],[884,197]],"#ecddbd");poly([[863,183],[881,183],[880,178],[864,178]],"#aa675a");
+  poly([[864,162],[871,154],[880,162]],"#b46a55");circle(872,166,4,"#fff2af");
+  circle(buoy.x,buoy.y,11,found?"#839d91":"#86e0d3");star(buoy.x,buoy.y,7,found?"#aac4bb":"#f2ffe9");
+  caption("信标",buoy.x,buoy.y-25);caption("风暴航道",532,52,"#d7d8eb");caption("北岸灯塔",873,245,"#f5d596");
+  if(destination){c.strokeStyle="#ffe29a";c.lineWidth=2;c.beginPath();c.arc(destination.x,destination.y,7,0,Math.PI*2);c.stroke()}
+  c.save();c.translate(boat.x,boat.y);c.rotate(boat.angle);
+  stroke([[-12,-6],[-26,-9],[-35,-11]],"#a7d1cf9a",1.5);stroke([[-12,6],[-26,9],[-35,11]],"#a7d1cf9a",1.5);
+  poly([[18,0],[9,-7],[-14,-7],[-17,0],[-14,7],[9,7]],"#d88864");poly([[14,0],[6,-4],[-9,-4],[-11,0],[-9,4],[6,4]],"#eadbc2");poly([[-5,-4],[4,-4],[6,4],[-5,4]],"#48636d");c.restore();
+}
+function step(dt){
+  let dx=Number(keys.has("ArrowRight")||keys.has("d"))-Number(keys.has("ArrowLeft")||keys.has("a"));
+  let dy=Number(keys.has("ArrowDown")||keys.has("s"))-Number(keys.has("ArrowUp")||keys.has("w"));
+  if(dx||dy)destination=null;
+  else if(destination){dx=destination.x-boat.x;dy=destination.y-boat.y;if(Math.hypot(dx,dy)<3){destination=null;return}}
+  const mag=Math.hypot(dx,dy),v=Math.min(132*dt,destination?mag:Infinity);
+  if(mag>0){boat.x=Math.max(20,Math.min(W-20,boat.x+dx/mag*v));boat.y=Math.max(90,Math.min(H-86,boat.y+dy/mag*v));boat.angle=Math.atan2(dy,dx)}
+  if(!found&&Math.hypot(boat.x-buoy.x,boat.y-buoy.y)<27){found=true;music.trigger("discover");note("收集信标 · 已触发发现提示音")}
+  if(!arrived&&Math.hypot(boat.x-port.x,boat.y-port.y)<32){
+    arrived=true;destination=null;keys.clear();music.setScene("victory");music.trigger("win");note("成功进港 · 已触发凯旋与胜利提示音");return;
+  }
+  const target=storm(boat.x)?"chase":"stealth";
+  if(target!==desired){desired=target;music.setScene(target);note(target==="chase"?"驶入风暴 · 已请求追逐配乐":"驶出风暴 · 已请求恢复静航")}
+}
+function frame(ms){const dt=last?Math.min(.1,(ms-last)/1000):0;last=ms;
+  if(active&&!arrived)step(dt);draw(ms/1000);
+  if(active){const s=music.snapshot();const label=names[s.scene]+(s.pending?" → "+names[s.pending]:"");
+    if($("now").textContent!==label)$("now").textContent=label;}
+  requestAnimationFrame(frame)}
+async function sail(){const token=++generation;$("sail").disabled=true;try{
+  await music.start("stealth");if(token!==generation)return;
+  Object.assign(boat,{x:91,y:212,angle:0});destination=null;keys.clear();found=false;arrived=false;active=true;desired="stealth";$("stop").disabled=false;$("sail").textContent="重新启航";sea.focus();note("静航 · 请向信标和灯塔行驶");
+}catch(e){note("无法启动音频："+e.message)}finally{if(token===generation)$("sail").disabled=false}}
+$("sail").onclick=sail;
+$("stop").onclick=()=>{++generation;music.stop();active=false;keys.clear();destination=null;$("stop").disabled=true;$("sail").disabled=false;$("sail").textContent="再次启航";$("now").textContent="已靠岸";note("音乐已停止。")};
+sea.addEventListener("pointerdown",e=>{if(!active||arrived)return;const box=sea.getBoundingClientRect();
+  destination={x:Math.max(20,Math.min(W-20,(e.clientX-box.left)*W/box.width)),y:Math.max(90,Math.min(H-86,(e.clientY-box.top)*H/box.height))};sea.focus()});
+const controls=["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","w","a","s","d"];
+sea.addEventListener("keydown",e=>{if(active&&controls.includes(e.key)){keys.add(e.key);e.preventDefault()}});
+window.addEventListener("keyup",e=>keys.delete(e.key));window.addEventListener("blur",()=>keys.clear());
+$("mix").oninput=()=>{music.configure({intensity:Number($("mix").value)/100});$("pct").textContent=$("mix").value+"%"};
+$("settings").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const o=JSON.parse(await f.text());if(!o||typeof o!=="object"||!["grid","fadeBeats","intensity"].every(k=>Object.hasOwn(o,k)))throw Error("请选择试听台导出的调音参数");
+ music.configure(o);$("mix").value=Math.round(music.getSettings().intensity*100);$("pct").textContent=$("mix").value+"%";note("已载入参数 · "+(o.grid==="bar"?"按小节":"按拍")+"切换，淡变 "+o.fadeBeats+" 拍");
+ }catch(error){note("载入失败："+error.message)}finally{e.target.value=""}};
+window.addEventListener("pagehide",()=>music.stop());requestAnimationFrame(frame);
+</script></html>

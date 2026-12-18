@@ -1,0 +1,66 @@
+{
+  "name": "弯道脉冲 · 原方案",
+  "bpm": 144,
+  "meter": 4,
+  "initial": {
+    "theme": 0.66,
+    "bass": 0.25,
+    "drums": 0,
+    "color": 0.15
+  },
+  "rules": [
+    {
+      "id": "power",
+      "label": "蓄力时低音推进",
+      "event": "charge",
+      "after": 0,
+      "grid": "beat",
+      "fade": 0.5,
+      "layers": {
+        "bass": 0.75
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "boost",
+      "label": "按下加速即全开",
+      "event": "charge",
+      "after": 0,
+      "grid": "immediate",
+      "fade": 0.5,
+      "layers": {
+        "drums": 0.96,
+        "color": 0.7
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "release",
+      "label": "松手回落",
+      "event": "release",
+      "after": 0,
+      "grid": "beat",
+      "fade": 0.25,
+      "layers": {
+        "bass": 0.25,
+        "drums": 0,
+        "color": 0.15
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "finish",
+      "label": "终点收束",
+      "event": "finish",
+      "after": 0,
+      "grid": "bar",
+      "fade": 1,
+      "layers": {
+        "bass": 0.36,
+        "drums": 0.18,
+        "color": 0.93
+      },
+      "cancelOn": []
+    }
+  ]
+}

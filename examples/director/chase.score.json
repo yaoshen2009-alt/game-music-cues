@@ -1,0 +1,25 @@
+{
+  "title": "雨巷回声",
+  "bpm": 120, "beatsPerBar": 4, "bars": 4, "root": 2, "mode": "minor", "palette": "chase",
+  "notes": [
+    {"beat": 0, "duration": 0.68, "pitch": 69, "velocity": 0.88},
+    {"beat": 0.75, "duration": 0.22, "pitch": 72, "velocity": 0.59},
+    {"beat": 1, "duration": 0.92, "pitch": 74, "velocity": 0.95},
+    {"beat": 2.5, "duration": 0.34, "pitch": 69, "velocity": 0.70},
+    {"beat": 3, "duration": 0.72, "pitch": 65, "velocity": 0.80},
+    {"beat": 4, "duration": 0.68, "pitch": 67, "velocity": 0.87},
+    {"beat": 4.75, "duration": 0.22, "pitch": 70, "velocity": 0.61},
+    {"beat": 5, "duration": 1.18, "pitch": 72, "velocity": 0.91},
+    {"beat": 6.5, "duration": 0.40, "pitch": 67, "velocity": 0.70},
+    {"beat": 7, "duration": 0.64, "pitch": 64, "velocity": 0.74},
+    {"beat": 8, "duration": 0.68, "pitch": 65, "velocity": 0.83},
+    {"beat": 8.75, "duration": 0.22, "pitch": 69, "velocity": 0.60},
+    {"beat": 9, "duration": 1.14, "pitch": 74, "velocity": 0.92},
+    {"beat": 10.5, "duration": 0.43, "pitch": 77, "velocity": 0.90},
+    {"beat": 11, "duration": 0.72, "pitch": 76, "velocity": 0.78},
+    {"beat": 12, "duration": 0.68, "pitch": 74, "velocity": 0.90},
+    {"beat": 13, "duration": 0.45, "pitch": 69, "velocity": 0.72},
+    {"beat": 13.75, "duration": 0.22, "pitch": 65, "velocity": 0.65},
+    {"beat": 14, "duration": 1.56, "pitch": 62, "velocity": 0.80}
+  ]
+}

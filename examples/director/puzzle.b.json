@@ -1,0 +1,96 @@
+{
+  "name": "石室回声 · 修改方案",
+  "bpm": 90,
+  "meter": 3,
+  "initial": {
+    "theme": 0.67,
+    "bass": 0.12,
+    "drums": 0,
+    "color": 0.08
+  },
+  "rules": [
+    {
+      "id": "touch",
+      "label": "触碰机关后进入低声部",
+      "event": "touch",
+      "after": 0,
+      "grid": "beat",
+      "fade": 0.2,
+      "layers": {
+        "bass": 0.4
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "wrong",
+      "label": "错误拼图轻轻退去",
+      "event": "wrong",
+      "after": 0,
+      "grid": "beat",
+      "fade": 0.25,
+      "layers": {
+        "bass": 0.12,
+        "color": 0.08
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "ring",
+      "label": "解开机关后让钟声进场",
+      "event": "solved",
+      "after": 0,
+      "grid": "bar",
+      "fade": 0.5,
+      "layers": {
+        "color": 0.92,
+        "bass": 0.52
+      },
+      "cancelOn": [
+        "lineStart"
+      ]
+    },
+    {
+      "id": "duck",
+      "label": "角色开口时音乐让位",
+      "event": "lineStart",
+      "after": 0,
+      "grid": "immediate",
+      "fade": 0.25,
+      "layers": {
+        "theme": 0.2,
+        "color": 0.08,
+        "bass": 0.1,
+        "drums": 0
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "resume",
+      "label": "对白结束后在新小节回到主题",
+      "event": "lineEnd",
+      "after": 0,
+      "grid": "bar",
+      "fade": 0.5,
+      "layers": {
+        "theme": 0.78,
+        "color": 0.92,
+        "bass": 0.5
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "exit",
+      "label": "离开密室后恢复平静",
+      "event": "exit",
+      "after": 0,
+      "grid": "beat",
+      "fade": 0.75,
+      "layers": {
+        "color": 0.15,
+        "bass": 0.16,
+        "theme": 0.6
+      },
+      "cancelOn": []
+    }
+  ]
+}

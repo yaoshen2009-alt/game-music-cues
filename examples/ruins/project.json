@@ -1,0 +1,87 @@
+{
+  "title": "三拍石门",
+  "bpm": 90,
+  "beatsPerBar": 3,
+  "firstBeatSec": 0,
+  "loopBeats": 12,
+  "initial": "dark",
+  "stems": [
+    {
+      "id": "stone",
+      "file": "stone.wav"
+    },
+    {
+      "id": "glyph",
+      "file": "glyph.wav"
+    },
+    {
+      "id": "gate",
+      "file": "gate.wav"
+    }
+  ],
+  "states": [
+    {
+      "id": "dark",
+      "label": "沉睡",
+      "gains": {
+        "stone": 0.96,
+        "glyph": 0,
+        "gate": 0
+      }
+    },
+    {
+      "id": "glyphs",
+      "label": "符文亮起",
+      "gains": {
+        "stone": 1,
+        "glyph": 1,
+        "gate": 0
+      }
+    },
+    {
+      "id": "open",
+      "label": "石门开启",
+      "gains": {
+        "stone": 0.78,
+        "glyph": 0.72,
+        "gate": 1
+      }
+    }
+  ],
+  "rules": [
+    {
+      "event": "点亮符文",
+      "from": "*",
+      "to": "glyphs",
+      "grid": "beat",
+      "delayBeats": 0,
+      "fadeBeats": 1
+    },
+    {
+      "event": "推开石门",
+      "from": "glyphs",
+      "to": "open",
+      "grid": "bar",
+      "delayBeats": 0,
+      "fadeBeats": 1.5
+    },
+    {
+      "event": "熄灭符文",
+      "from": "*",
+      "to": "dark",
+      "grid": "beat",
+      "delayBeats": 0,
+      "fadeBeats": 1
+    }
+  ],
+  "events": [
+    {
+      "at": 2.1,
+      "event": "点亮符文"
+    },
+    {
+      "at": 4.25,
+      "event": "推开石门"
+    }
+  ]
+}

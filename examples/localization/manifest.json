@@ -1,0 +1,55 @@
+{
+  "music": "bgm-harbor.wav",
+  "targetMargin": 2,
+  "minMusic": 20,
+  "cases": [
+    {
+      "title": "守夜人警告（中文基准）",
+      "language": "中文 (zh-CN)",
+      "voice": "01_zh_guard_warn.wav",
+      "at": 0.8,
+      "release": 4.5,
+      "seconds": 8
+    },
+    {
+      "title": "守夜人警告（日语本地化）",
+      "language": "日本語 (ja-JP)",
+      "voice": "02_ja_guard_warn.wav",
+      "at": 0.8,
+      "release": 4.5,
+      "seconds": 8
+    },
+    {
+      "title": "守夜人警告（英语长句 · 提前恢复）",
+      "language": "English (en-US)",
+      "voice": "03_en_guard_warn.wav",
+      "at": 0.8,
+      "release": 4.5,
+      "seconds": 8
+    },
+    {
+      "title": "守夜人警告（德语超长句 · 严重穿帮）",
+      "language": "Deutsch (de-DE)",
+      "voice": "04_de_guard_warn.wav",
+      "at": 0.8,
+      "release": 4.5,
+      "seconds": 8
+    },
+    {
+      "title": "掩体低语线索（英语弱音 · 频段掩蔽）",
+      "language": "English (en-US)",
+      "voice": "05_en_whisper_clue.wav",
+      "at": 0.8,
+      "release": 4.5,
+      "seconds": 8
+    },
+    {
+      "title": "队长高能指令（中文清晰短句）",
+      "language": "中文 (zh-CN)",
+      "voice": "06_zh_captain_order.wav",
+      "at": 0.8,
+      "release": 4.5,
+      "seconds": 8
+    }
+  ]
+}

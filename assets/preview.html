@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互动配乐试听</title>
+<style>
+  :root { color-scheme: dark; --paper:#111619; --card:#1b2227; --line:#374248; --text:#f0f3eb; --sub:#b0bebf; --lime:#d3f788; --mono:ui-monospace,Consolas,monospace }
+  * { box-sizing:border-box } body { margin:0; min-width:280px; background:var(--paper); color:var(--text); font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif }
+  main { max-width:1020px; margin:auto; padding:28px clamp(14px,4vw,50px) 48px }
+  header { display:flex; justify-content:space-between; align-items:center; padding-bottom:17px; border-bottom:1px solid var(--line); color:var(--sub); font-size:13px }
+  .lockup { display:flex; align-items:center; gap:10px; color:var(--text); font-weight:700 } .mark { height:19px; display:inline-flex; align-items:center; gap:3px }
+  .mark i { display:block; width:3px; border-radius:2px; height:10px; background:var(--lime) } .mark i:nth-child(2){height:19px}.mark i:last-child{height:14px}
+  h1 { font-size:clamp(27px,5vw,46px); line-height:1.18; letter-spacing:-.04em; margin:31px 0 10px; overflow-wrap:anywhere }
+  h2 { font-size:17px; margin:0; font-weight:650 } .specs { color:var(--sub); font-family:var(--mono); font-size:13px; margin:0 0 21px }
+  .transport { padding:18px 20px; background:var(--card); border:1px solid var(--line); border-radius:12px }
+  .readout,.controls,.group,.panel-head,.volume { display:flex; align-items:center; gap:9px }
+  .readout { justify-content:space-between; gap:14px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:15px }
+  #clock { font:clamp(28px,5vw,44px)/1 var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.06em }
+  #mode { margin-top:6px; color:var(--sub); font-size:13px } .state { text-align:right; max-width:55%; overflow-wrap:anywhere }
+  #state { font-size:clamp(18px,3.8vw,27px); font-weight:650; color:var(--lime) } #next { color:var(--sub); font-size:13px; min-height:1.5em }
+  .controls { justify-content:space-between; flex-wrap:wrap } .group { flex-wrap:wrap } .volume { color:var(--sub); font-size:13px } input { width:80px; accent-color:var(--lime) }
+  button { font:inherit; font-size:14px; border:1px solid #58656b; background:#242e33; color:var(--text); border-radius:7px; padding:8px 13px; cursor:pointer }
+  button.primary { background:var(--lime); border-color:var(--lime); color:#19200d; font-weight:700 } button:hover:enabled { filter:brightness(1.15) }
+  button:disabled { opacity:.45; cursor:default } button:focus-visible, input:focus-visible { outline:3px solid #f7d882; outline-offset:3px }
+  section.panel { margin-top:23px; border:1px solid var(--line); border-radius:12px; padding:16px 18px }
+  .panel-head { justify-content:space-between; align-items:baseline; margin-bottom:12px } .hint,small { color:var(--sub); font-size:12px }
+  #events { display:flex; gap:8px; flex-wrap:wrap } #events button { overflow-wrap:anywhere; max-width:100% } kbd { font:11px var(--mono); margin-left:8px; opacity:.65 }
+  #tracks { display:grid; gap:4px } .track { display:grid; grid-template-columns:minmax(75px,1fr) minmax(70px,5fr) 48px; align-items:center; gap:13px; min-height:38px; background:#1a2125; border-radius:5px; padding:0 8px }
+  .track-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:600; font-size:13px }
+  .track-gain { font:12px var(--mono); text-align:right; color:var(--sub) } .wave { display:block; height:30px; width:100% }
+  .table-wrap { overflow-x:auto; max-height:280px; overflow-y:auto }
+  table { width:100%; border-collapse:collapse; text-align:left; font-size:13px } th,td {padding:8px 5px; border-bottom:1px solid #303b40; overflow-wrap:anywhere}
+  th { color:var(--sub); font-size:12px; font-weight:500; white-space:nowrap } td.num { font-family:var(--mono); white-space:nowrap }
+  .ok { color:var(--lime) } .wait { color:#efc877 } .muted { color:var(--sub) } th:first-child,td:first-child { padding-left:0 } tr:last-child td { border-bottom:0 }
+  .empty { margin:4px 0; color:var(--sub); font-size:13px } #error { color:#ffb7a5; overflow-wrap:anywhere; margin:8px 0 0 }
+  @media(max-width:530px) { main{padding-top:16px} .transport,section.panel {padding:13px} section.panel{margin-top:14px} .track {gap:6px;grid-template-columns:76px minmax(52px,1fr) 37px} .hint {max-width:55%;text-align:right} #clock {font-size:29px} }
+</style>
+</head>
+<body>
+<main>
+  <header><div class="lockup"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>互动配乐试听</div><span id="position">第 1 小节</span></header>
+  <h1 id="title"></h1><p class="specs" id="specs"></p>
+  <section class="transport" aria-label="试听控制">
+    <div class="readout"><div><div id="clock">00:00.00</div><div id="mode">准备就绪</div></div><div class="state"><div id="state"></div><div id="next">起始状态</div></div></div>
+    <div class="controls"><div class="group"><button id="live" class="primary">自由试玩</button><button id="replay">回放样例</button><button id="stop" disabled>停止</button></div>
+      <label class="volume">音量<input id="volume" type="range" min="0" max="100" value="75" aria-label="试听音量"></label></div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <section class="panel" aria-labelledby="interaction-title"><div class="panel-head"><h2 id="interaction-title">游戏事件</h2><span class="hint" id="event-hint">开始自由试玩后触发</span></div><div id="events"></div></section>
+  <section class="panel" aria-labelledby="tracks-title"><div class="panel-head"><h2 id="tracks-title">分轨混音</h2><span class="hint">波形与当前增益</span></div><div id="tracks"></div></section>
+  <section class="panel" aria-labelledby="trace-title"><div class="panel-head"><h2 id="trace-title">转场记录</h2><span class="hint" id="trace-hint">样例预演</span></div>
+    <div class="table-wrap"><table><thead><tr><th>触发时刻</th><th>事件</th><th>目标状态</th><th>切换时刻</th><th>结果</th></tr></thead><tbody id="trace"></tbody></table></div><p class="empty" id="empty" hidden>等待游戏事件。</p>
+    <div id="recorded-actions" style="margin-top:10px" hidden><button id="recorded">重放刚才的操作</button> <button id="save">保存操作序列</button></div>
+  </section>
+</main>
+<script type="application/json" id="music-data">__MUSIC_DATA__</script>
+<script>__MUSIC_ENGINE__</script>
+<script>
+(() => {
+  'use strict';
+  const { project, audio, timeline } = JSON.parse(document.getElementById('music-data').textContent);
+  const el = id => document.getElementById(id);
+  const beat = 60 / project.bpm;
+  const loopDuration = beat * project.loopBeats;
+  const states = new Map(project.states.map(state => [state.id, state]));
+  const eventNames = [...new Set(project.rules.map(rule => rule.event))];
+  const palette = ['#d3f788', '#88ceee', '#e9b1db', '#f7c281', '#b9bcf6'];
+  let context, buffersPromise, output, revision = 0, session = null, last = null, captured = [];
+  const trackViews = [];
+  const eventButtons = [];
+  let lastTableSignature = '';
+
+  el('title').textContent = project.title;
+  document.title = project.title + ' · 互动配乐试听';
+  el('specs').textContent = project.bpm + ' BPM　/　每小节 ' + project.beatsPerBar + ' 拍　/　' + project.loopBeats + ' 拍循环';
+
+  function unpack(id) {
+    if (typeof Uint8Array.fromBase64 === 'function') return Uint8Array.fromBase64(audio[id]).buffer;
+    const binary = atob(audio[id]);
+    return Uint8Array.from(binary, ch => ch.charCodeAt(0)).buffer;
+  }
+  // Read a few samples per display bin; this is only a waveform thumbnail.
+  function peaks(buffer) {
+    const view = new DataView(buffer);
+    let align, bytes, offset;
+    const boundary = Math.min(view.getUint32(4,true)+8,buffer.byteLength);
+    for (let i = 12; i + 8 <= boundary;) {
+      const size = view.getUint32(i + 4, true);
+      const tag = view.getUint32(i);
+      if (tag === 0x666d7420) align = view.getUint16(i + 20, true);
+      if (tag === 0x64617461) { bytes = size; offset = i + 8; }
+      i += 8 + size + (size % 2);
+    }
+    if (!align || !bytes) return [];
+    const frames = Math.floor(bytes / align);
+    const result = [], bins = 150;
+    for (let bin = 0; bin < bins; bin++) {
+      const begin = Math.floor(bin * frames / bins);
+      const end = Math.max(begin + 1, Math.floor((bin + 1) * frames / bins));
+      let peak = 0;
+      for (let frame = begin; frame < end; frame += Math.max(1, Math.floor((end - begin) / 40))) {
+        for (let c = 0; c < align; c += 2) {
+          peak = Math.max(peak, Math.abs(view.getInt16(offset + frame * align + c, true)) / 32768);
+        }
+      }
+      result.push(peak);
+    }
+    return result;
+  }
+  const raw = new Map(project.stems.map(stem => [stem.id, unpack(stem.id)]));
+  function decorateTracks() {
+    project.stems.forEach((stem, index) => {
+      const row = document.createElement('div'), name = document.createElement('span');
+      const canvas = document.createElement('canvas'), value = document.createElement('span');
+      row.className = 'track'; name.className = 'track-name'; canvas.className = 'wave'; value.className = 'track-gain';
+      name.textContent = name.title = stem.id; canvas.setAttribute('aria-hidden','true');
+      row.append(name, canvas, value); el('tracks').append(row);
+      const values = peaks(raw.get(stem.id));
+      trackViews.push({id:stem.id, canvas, value, peaks:values, scale:Math.max(.001,...values), color:palette[index%palette.length]});
+    });
+  }
+  function drawTrack(item, t, gain) {
+    const canvas = item.canvas, w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w < 1 || h < 1) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(ratio*w) || canvas.height !== Math.round(ratio*h)) {
+      canvas.width = Math.round(w*ratio); canvas.height = Math.round(h*ratio);
+    }
+    const pen = canvas.getContext('2d'); if (!pen) return;
+    pen.setTransform(ratio,0,0,ratio,0,0); pen.clearRect(0,0,w,h);
+    pen.fillStyle = item.color; pen.globalAlpha = .22 + .78 * gain;
+    const stride = w / item.peaks.length;
+    item.peaks.forEach((v,i) => {
+      const height = Math.max(1, (h-5) * v/item.scale);
+      pen.fillRect(i*stride,(h-height)/2,Math.max(1,stride*.7),height);
+    });
+    pen.globalAlpha = 1;
+    if (t !== null) { pen.fillStyle = '#fff'; pen.fillRect((t % loopDuration)/loopDuration*w,0,1.5,h); }
+    item.value.textContent = Math.round(gain*100) + '%';
+  }
+  // Overlapping fades start from the interpolated prior mix.
+  function valueOn(segment, time) {
+    if (segment.end <= segment.start || time >= segment.end) return segment.to;
+    return segment.from + (segment.to - segment.from)*(time-segment.start)/(segment.end-segment.start);
+  }
+  function valueAt(sequence, time) {
+    for (let i=sequence.parts.length-1; i>=0; i--) {
+      if (sequence.parts[i].start <= time) return valueOn(sequence.parts[i],time);
+    }
+    return sequence.initial;
+  }
+  function envelopes(records) {
+    const applied = records.filter(r => r.status === 'applied');
+    return new Map(project.stems.map(stem => {
+      const curve = {initial:states.get(project.initial).gains[stem.id] || 0, parts:[]};
+      for (const record of applied) {
+        const from = valueAt(curve,record.start);
+        const target = states.get(record.to).gains[stem.id] || 0;
+        curve.parts.push({start:record.start,end:record.end,from,to:target});
+      }
+      return [stem.id,curve];
+    }));
+  }
+  function installMix(run) {
+    const pivot = Math.max(0, context.currentTime - run.origin);
+    run.curves = envelopes(run.records);
+    for (const track of run.tracks) {
+      const curve = run.curves.get(track.id), param = track.mix.gain, absolute = t => run.origin + t;
+      param.cancelScheduledValues(absolute(pivot));
+      param.setValueAtTime(valueAt(curve,pivot),absolute(pivot));
+      let anchor = pivot;
+      curve.parts.forEach((part,i) => {
+        const next = curve.parts[i+1];
+        const end = Math.min(part.end,next ? next.start : Infinity);
+        if (end < pivot) return;
+        if (part.start > anchor) param.setValueAtTime(part.from,absolute(part.start));
+        if (part.end === part.start && part.start >= pivot) {
+          param.setValueAtTime(part.to,absolute(part.start));
+        } else if (end > Math.max(part.start,pivot)) {
+          param.linearRampToValueAtTime(valueOn(part,end),absolute(end));
+        }
+        anchor = Math.max(anchor,end);
+      });
+    }
+  }
+  function displayName(id) { return states.get(id)?.label || id || '—'; }
+  function seconds(t) { return Number.isFinite(t) ? t.toFixed(2) + ' s' : '—'; }
+  function clock(t) {
+    const cs = Math.floor(Math.max(0,t)*100 + .000001);
+    const pad = n => String(n).padStart(2,'0');
+    return pad(Math.floor(cs/6000)) + ':' + pad(Math.floor(cs/100)%60) + '.' + pad(cs%100);
+  }
+  function renderTable(records,t,staticView) {
+    const rows = records.map(r => {
+      if (r.status === 'cancelled') return [r,'已撤销','muted'];
+      if (r.status === 'ignored') {
+        const detail = {'withdrew-pending':'撤回待切换','already-pending':'重复触发','already-in-state':'状态未变','no-matching-rule':'无适用规则'};
+        return [r,detail[r.reason] || '已忽略','muted'];
+      }
+      if (!staticView && r.start>t) return [r,'等待切换','wait'];
+      if (!staticView && r.end>t) return [r,'淡变中','ok'];
+      return [r,staticView?'计划执行':'已执行','ok'];
+    });
+    const signature = JSON.stringify(rows.map(([r,s]) => [r.at,r.event,r.to,r.start,s]));
+    if (signature === lastTableSignature) return;
+    lastTableSignature = signature; const body = el('trace'); body.replaceChildren();
+    el('empty').hidden = rows.length > 0;
+    for (const [r,status,style] of rows.slice().reverse()) {
+      const tr = document.createElement('tr');
+      [seconds(r.at),r.event,displayName(r.to),seconds(r.start),status].forEach((v,i) => {
+        const td = document.createElement('td'); td.textContent = v;
+        if (i === 0 || i === 3) td.className='num'; if(i===4) td.className=style;
+        tr.append(td);
+      });
+      body.append(tr);
+    }
+  }
+  function shownRecords(run,t) {
+    if (run.mode === 'live') return run.records;
+    let seen = run.seen || 0;
+    while (seen < run.events.length && run.events[seen].at <= t) seen++;
+    if (seen !== run.seen) {
+      run.seen = seen;
+      run.observed = MusicCues.simulate(project,run.events.slice(0,seen));
+    }
+    return run.observed || [];
+  }
+  function paint(now) {
+    const run = session || last;
+    const t = session ? Math.max(0,context.currentTime-session.origin) : (last?.stoppedAt || 0);
+    const records = run ? shownRecords(run,t) : [];
+    const active = records.filter(r => r.status === 'applied');
+    const current = active.filter(r => r.start<=t).at(-1);
+    const next = active.find(r => r.start>t);
+    el('clock').textContent = clock(t);
+    const beatIndex = Math.floor((t-project.firstBeatSec)/beat + 1e-8);
+    el('position').textContent = beatIndex<0 ? '起拍前' : '第 ' + (1+Math.floor(beatIndex/project.beatsPerBar)) + ' 小节 · 第 ' + (1+beatIndex%project.beatsPerBar) + ' 拍';
+    el('state').textContent = displayName(current?.to || project.initial);
+    el('next').textContent = next ? seconds(next.start) + ' → ' + displayName(next.to) : current && current.end>t ? '淡变至 ' + seconds(current.end) : (run ? '当前状态' : '起始状态');
+    for (const item of trackViews) {
+      const level = run?.curves ? valueAt(run.curves.get(item.id),t) : (states.get(project.initial).gains[item.id] || 0);
+      drawTrack(item,run ? t : null,level);
+    }
+    renderTable(run ? records : timeline,t,!run);
+    if (session && session.mode !== 'live' && t>=session.finish) stop('回放完成',session.finish);
+  }
+  function stop(label,at) {
+    revision++;
+    if (session) {
+      const run = session; run.stoppedAt = at ?? Math.max(0,context.currentTime-run.origin);
+      for (const track of run.tracks) {
+        if (track.started) track.source.stop(); track.source.disconnect(); track.mix.disconnect();
+      }
+      last=run; session=null;
+    }
+    el('mode').textContent = label || '已停止';
+    updateButtons(false); paint();
+  }
+  function updateButtons(busy) {
+    el('live').disabled = !!busy; el('replay').disabled = !!busy || !project.events.length;
+    el('stop').disabled = !session && !busy;
+    el('live').textContent = session?.mode === 'live' ? '重新试玩' : '自由试玩';
+    el('replay').textContent = session?.mode === 'replay' ? '重新回放' : '回放样例';
+    el('recorded-actions').hidden = captured.length===0; el('recorded').disabled=!!busy;
+    eventButtons.forEach(b => b.disabled = session?.mode !== 'live');
+    el('event-hint').textContent = session?.mode === 'live' ? '点击按钮或按对应数字键' : '开始自由试玩后触发';
+  }
+  function loadBuffers() {
+    if (!buffersPromise) {
+      buffersPromise = Promise.all(project.stems.map(async stem =>
+        [stem.id, await context.decodeAudioData(raw.get(stem.id).slice(0))]))
+        .then(entries => new Map(entries))
+        .catch(err => { buffersPromise=null; throw err; });
+    }
+    return buffersPromise;
+  }
+  async function begin(mode) {
+    stop('正在准备音频'); last=null;
+    const token=revision; updateButtons(true); el('error').hidden=true;
+    try {
+      if (!context) {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) throw new Error('当前浏览器没有 Web Audio 接口，请使用支持音频播放的浏览器。');
+        context = new Audio(); output = context.createGain(); output.connect(context.destination);
+        output.gain.value = Number(el('volume').value)/100;
+      }
+      await context.resume();
+      const buffers = await loadBuffers();
+      if (token !== revision) return;
+      const events = mode==='replay' ? project.events.slice() : mode==='recorded' ? captured.slice() : [];
+      if(mode==='live') captured=[];
+      const records = MusicCues.simulate(project,events);
+      const run = {mode,events,records,origin:0,tracks:[],observed:[],seen:0};
+      session=run;
+      for (const stem of project.stems) {
+        const mix=context.createGain(), source=context.createBufferSource();
+        source.buffer=buffers.get(stem.id); source.loop=true; source.loopStart=0;
+        source.loopEnd=Math.min(source.buffer.duration,loopDuration);
+        source.connect(mix); mix.connect(output);
+        run.tracks.push({id:stem.id,source,mix});
+      }
+      run.origin=context.currentTime + .08;
+      installMix(run);
+      for (const track of run.tracks) { track.source.start(run.origin); track.started=true; }
+      run.finish = records.reduce((v,r)=>Math.max(v,r.at,r.status==='applied'?r.end:0),0) + beat*project.beatsPerBar;
+      el('mode').textContent = mode==='live' ? '自由试玩中' : mode==='recorded' ? '试玩回放中' : '样例回放中';
+      el('trace-hint').textContent = mode==='live' ? '本次试玩' : mode==='recorded' ? '重放试玩' : '样例回放';
+      updateButtons(false); paint();
+    } catch(err) {
+      if(token!==revision) return;
+      stop('音频准备失败'); el('error').hidden=false; el('error').textContent=String(err.message || err);
+    }
+  }
+  function press(event) {
+    if (session?.mode!=='live') return;
+    const at=Math.max(0,context.currentTime-session.origin);
+    session.events.push({at,event});
+    captured=session.events; el('recorded-actions').hidden=false;
+    session.records=MusicCues.simulate(project,session.events);
+    installMix(session); paint();
+  }
+  decorateTracks();
+  eventNames.forEach((name,index) => {
+    const b=document.createElement('button'); b.textContent=name; b.disabled=true;
+    if(index<9) { const key=document.createElement('kbd'); key.textContent=index+1; key.setAttribute('aria-hidden','true'); b.append(key); }
+    b.addEventListener('click',()=>press(name)); eventButtons.push(b); el('events').append(b);
+  });
+  el('volume').addEventListener('input',()=>{if(output)output.gain.setTargetAtTime(Number(el('volume').value)/100,context.currentTime,.012);});
+  el('live').addEventListener('click',()=>begin('live')); el('replay').addEventListener('click',()=>begin('replay'));
+  el('recorded').addEventListener('click',()=>begin('recorded'));
+  el('save').addEventListener('click',()=>{
+    if(!captured.length) return;
+    const href=URL.createObjectURL(new Blob([JSON.stringify({events:captured},null,2)],{type:'application/json'}));
+    const link=document.createElement('a'); link.href=href; link.download='play-events.json';
+    document.body.append(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(href),1000);
+  });
+  el('stop').addEventListener('click',()=>stop('已停止'));
+  document.addEventListener('keydown', e => {
+    if(e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target.tagName==='INPUT') return;
+    if (/^[1-9]$/.test(e.key) && eventNames[Number(e.key)-1]) press(eventNames[Number(e.key)-1]);
+  });
+  updateButtons(false); paint(); window.addEventListener('resize',paint);
+  let previousFrame=0;
+  function draw(time) {
+    if(session && time-previousFrame>=60) { paint(time); previousFrame=time; }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

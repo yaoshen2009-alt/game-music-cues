@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>对白与配乐 · 随行配乐</title>
+<style>
+:root{color-scheme:dark;--bg:#141c17;--panel:#1b261e;--deep:#111913;--line:#405141;--text:#f3f3dd;--dim:#bdc8b6;--gold:#f6cd85;--mint:#b1ddbb;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}main,header,footer{width:min(1060px,calc(100% - 48px));margin:auto}header{height:58px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-weight:650}header small{border-left:1px solid var(--line);padding-left:12px;font-weight:450;color:var(--dim)}.glyph{width:24px;height:18px;background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 5px);clip-path:polygon(0 45%,18% 28%,36% 0,55% 20%,73% 36%,100% 46%,100% 65%,72% 66%,52% 98%,30% 75%,15% 68%,0 70%)}
+main{padding:26px 0 34px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,43px);line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}h2{font-size:18px}h3{font-size:14px}.summary{margin:8px 0 20px;color:var(--dim)}.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:18px}.heading,.transport,.panel-title,.selector{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-title{margin-bottom:12px}.selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 15px}
+button,a.file{font:inherit}.button,button{background:#29382b;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:34px}button:hover:enabled{border-color:var(--mint)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.selector button{display:flex;align-items:center;gap:11px;min-height:53px;text-align:left;font-weight:600;padding:10px 13px}.selector .key{border:1px solid #647060;color:var(--dim);border-radius:4px;min-width:27px;text-align:center;font:16px/26px var(--mono)}.selector button[aria-pressed=true]{border-color:var(--gold);background:#3b3928}.selector button[aria-pressed=true] .key{background:var(--gold);border-color:var(--gold);color:#292519}.action{background:var(--gold);color:#241f15;border-color:var(--gold);min-width:85px;font-weight:700}.transport{flex-wrap:wrap}.transport .left{display:flex;align-items:center;gap:10px}.clock{font:17px/1.15 var(--mono);white-space:nowrap}.clock small{font-size:13px;color:var(--dim)}.range{display:block;width:100%;margin:12px 0 2px;accent-color:var(--gold)}.tip,.hint,.status,.summary small,footer{color:var(--dim);font-size:13px}.status{line-height:1.4}.tip{margin-top:8px}.matrix{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);align-items:start;gap:14px;margin-top:14px}.matrix>*,.subpanel{min-width:0}.subpanel{display:grid;gap:14px}.heat{padding:10px 8px 8px;background:var(--deep);border:1px solid var(--line);border-radius:6px}.heat canvas{display:block;width:100%;height:212px;cursor:crosshair;touch-action:pan-y}.legend{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dim)}.swatch{display:inline-block;width:39px;height:6px;background:linear-gradient(90deg,#25362c,#eebb77)}.hotspots{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.hotspots button{font:13px var(--mono);background:var(--deep);color:var(--mint)}.hotspots button.active{border-color:var(--gold);color:var(--gold)}.hotspots-label{margin-top:12px}.metrics{width:100%;border-collapse:collapse;font-size:13px}.metrics th,.metrics td{text-align:right;padding:8px 2px;border-bottom:1px solid var(--line);vertical-align:middle}.metrics th:first-child,.metrics td:first-child{text-align:left}.metrics th{font-weight:500;color:var(--dim)}.metrics td:not(:first-child){font-family:var(--mono);white-space:nowrap}.metrics tr:last-child td{border-bottom:0}.source{display:grid;grid-template-columns:4em minmax(0,1fr);column-gap:8px;row-gap:4px;font-size:13px;margin:0}.source dt{color:var(--dim)}.source dd{margin:0;overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding-top:9px;margin-top:12px}summary{cursor:pointer;color:var(--mint);font-size:13px}.downloads{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px}a{color:var(--mint)}footer{border-top:1px solid var(--line);padding:10px 0 24px}
+@media(max-width:760px){.matrix{grid-template-columns:1fr}.subpanel{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){main,header,footer{width:calc(100% - 24px)}main{padding-top:19px}.panel{padding:12px}.selector{gap:5px}.selector button{display:grid;gap:5px;align-content:start;padding:8px 6px;font-size:12px}.selector .key{justify-self:start;font-size:13px;line-height:19px;min-width:22px}.subpanel{grid-template-columns:1fr}.clock{font-size:14px}.heat canvas{height:184px}.transport{gap:6px}.status{font-size:12px}}
+</style></head>
+<body><header><i class="glyph" aria-hidden="true"></i>随行配乐 <small>三版混音对听</small></header>
+<main><h1 id="title">对白与配乐</h1><p class="summary">听同一句对白，比较原混音、整首音乐压低和按频带避让。</p>
+<section class="panel" aria-label="音频对听"><div class="heading"><h2>同位置试听</h2><button id="blind">随机盲听</button></div>
+<div class="selector" id="selector"></div><div class="transport"><div class="left"><button class="action" id="play">播放</button><span class="clock"><span id="at">0.00</span> <small>/ <span id="duration">0.00</span> 秒</small></span></div><span class="status" role="status" id="status">准备就绪</span></div>
+<input class="range" type="range" min="0" value="0" step="0.01" id="seek" aria-label="播放位置">
+<p class="tip" id="instruction">播放中可直接切换，三版共用播放进度。数字键 1、2、3 切换方案。</p></section>
+<div class="matrix"><section class="panel"><div class="panel-title"><h2>频带让位图</h2><span class="legend"><i class="swatch"></i><span id="scale">衰减量</span></span></div>
+<div class="heat"><canvas id="heat" role="img" aria-label="C 版各频带规划衰减随时间的变化，亮色表示衰减较大"></canvas></div>
+<p class="hint" id="plot-help">图中颜色代表 C 版规划的削减量。点击图面可以定位试听。</p>
+<h3 class="hotspots-label">优先回听区间</h3><div id="hotspots" class="hotspots"></div></section>
+<div class="subpanel"><section class="panel"><h2>实测对照</h2><table class="metrics"><thead><tr><th>混音</th><th>音乐<br>能量保留</th><th>对白频带<br>余量</th></tr></thead><tbody id="table"></tbody></table><p class="hint" id="measure"></p>
+<div id="selection" hidden><p class="tip" id="selection-note"></p><details><summary>查看候选档位</summary><table class="metrics"><thead><tr><th>档位</th><th>保留能量</th><th>余量</th><th>达标</th></tr></thead><tbody id="candidates"></tbody></table><p class="hint" id="fixed-target"></p></details></div></section>
+<section class="panel"><h2>输入与导出</h2><dl class="source"><dt>背景音乐</dt><dd id="music"></dd><dt>对白</dt><dd id="voice"></dd><dt>配音区间</dt><dd id="voice-at"></dd><dt>B 版恢复</dt><dd id="release"></dd><dt>C 版强度</dt><dd id="profile"></dd></dl><details><summary>打开导出的 WAV</summary><div id="downloads" class="downloads"></div></details></section></div></div>
+</main><footer>基于独立配音与音乐素材估算。热区提示优先回听的位置，最终可懂度仍需在游戏内和目标设备上试听。</footer>
+<script type="application/json" id="manifest">__SIGNAL_MANIFEST__</script>
+<script type="application/octet-stream" id="data-original">__SIGNAL_ORIGINAL__</script>
+<script type="application/octet-stream" id="data-fixed">__SIGNAL_FIXED__</script>
+<script type="application/octet-stream" id="data-adaptive">__SIGNAL_ADAPTIVE__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const spec=JSON.parse(get("manifest").textContent);
+const kinds=["original","fixed","adaptive"];
+const names={original:"原混音",fixed:"全频避让",adaptive:spec.profile==="original"?"原样通过":"时频避让"};
+const letters={original:"A",fixed:"B",adaptive:"C"};
+const profileNames={original:"原曲旁路",light:"轻",balanced:"均衡",strong:"强"};
+const bands=spec.bands||[],frames=spec.frames||[],spots=spec.hotspots||[];
+const duration=spec.durationSec;
+let order=kinds.slice(),selected="original",blind=false,blindChoice=null,spotIndex=-1;
+let ctx,prepared,sources=[],gains=[],clockStart=0,anchor=0,playing=false,loading=false,serial=0;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const seconds=n=>Number(n).toFixed(2);
+function button(label){const b=document.createElement("button");b.type="button";b.textContent=label;return b;}
+function position(){return playing?clamp(anchor+ctx.currentTime-clockStart,anchor,duration):anchor;}
+function announce(msg){get("status").textContent=msg;}
+function renderChoices(){
+  const area=get("selector");area.replaceChildren();
+  order.forEach((kind,i)=>{
+    const b=button(""),key=document.createElement("span"),title=document.createElement("span");
+    key.className="key";key.textContent=blind?String(i+1):letters[kind];
+    title.textContent=blind?"样本 "+(i+1):names[kind];
+    b.dataset.slot=String(i);b.setAttribute("aria-pressed",String(kind===selected));
+    b.append(key,title);b.onclick=()=>choose(kind);area.append(b);
+  });
+}
+function choose(kind){
+  selected=kind;
+  if(playing){
+    const t=ctx.currentTime;
+    gains.forEach((node,i)=>{
+      const gain=node.gain;
+      gain.cancelAndHoldAtTime(t);
+      gain.linearRampToValueAtTime(kinds[i]===selected?1:0,t+.012);
+    });
+  }
+  get("selector").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",String(order[i]===kind)));
+  if(blind)blindChoice=order.indexOf(selected);
+}
+function redrawBlind() {
+  get("blind").textContent=blind?"揭晓顺序":"随机盲听";
+  get("table").closest("section").hidden=blind;
+  get("instruction").textContent=blind?"已打乱三份音频。依次点选样本或按数字键，在同一位置比较。":
+    "播放中可直接切换，三版共用播放进度。数字键 1、2、3 切换方案。";
+}
+get("blind").onclick=()=>{
+  if(!blind){
+    order=kinds.slice();const random=new Uint32Array(2);crypto.getRandomValues(random);
+    for(let i=2;i>0;i--){const j=random[i-1]%(i+1);[order[i],order[j]]=[order[j],order[i]];}
+    blind=true;blindChoice=0;choose(order[0]);announce("盲听中");
+  }else{
+    blind=false;
+    const reveal=order.map((kind,i)=>(i+1)+" "+names[kind]).join(" · ");
+    announce("揭晓　"+reveal+(blindChoice===null?"":"　选中了样本 "+(blindChoice+1)));
+    order=kinds.slice();
+  }
+  renderChoices();redrawBlind();
+};
+function prepare(){
+  if(prepared)return prepared;
+  ctx=ctx||new AudioContext();
+  prepared=Promise.all(kinds.map(async kind=>{
+    const block=get("data-"+kind);
+    const binary=atob(block.textContent.trim()),packed=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
+    return ctx.decodeAudioData(packed.buffer);
+  })).catch(error=>{prepared=null;throw error;});
+  return prepared;
+}
+function stopAudio(){
+  for(const s of sources){s.onended=null;try{s.stop();}catch{}s.disconnect();}
+  for(const g of gains)g.disconnect();
+  sources=[];gains=[];playing=false;
+}
+function pause(){
+  anchor=position();serial++;loading=false;stopAudio();get("play").textContent="播放";updateCursor();
+}
+async function start(time){
+  const ticket=++serial;stopAudio();anchor=clamp(time,0,duration);loading=true;
+  if(anchor>=duration-.001)anchor=0;
+  try{
+    if(!window.AudioContext)throw Error("此浏览器未开放 Web Audio");
+    const promise=prepare(),resume=ctx.resume();
+    announce("准备音轨…");get("play").textContent="暂停";
+    const [buffers]=await Promise.all([promise,resume]);
+    if(ticket!==serial)return;
+    clockStart=ctx.currentTime+.012;
+    kinds.forEach((kind,i)=>{
+      const s=ctx.createBufferSource(),g=ctx.createGain();
+      s.buffer=buffers[i];g.gain.value=kind===selected?1:0;
+      s.connect(g);g.connect(ctx.destination);sources.push(s);gains.push(g);s.start(clockStart,anchor);
+    });
+    playing=true;loading=false;announce(blind?"盲听中":"播放中");
+    sources[0].onended=()=>{if(ticket!==serial)return;anchor=duration;stopAudio();get("play").textContent="重播";announce("播放结束");updateCursor();};
+    updateCursor();
+  }catch(error){
+    if(ticket!==serial)return;
+    stopAudio();loading=false;get("play").textContent="重试";
+    announce("浏览器未能播放，请在下方打开试听 WAV。");
+  }
+}
+function seekTo(time,autoplay){
+  const t=clamp(time,0,duration);
+  if(playing||loading||autoplay)start(t);else{anchor=t;updateCursor();}
+}
+get("play").onclick=()=>{if(playing||loading){pause();announce("已暂停");}else start(anchor);};
+get("seek").max=duration;get("seek").oninput=event=>seekTo(Number(event.target.value),false);
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+  if(["1","2","3"].includes(e.key)){e.preventDefault();choose(order[Number(e.key)-1]);}
+  else if(e.code==="Space"&&!["BUTTON","SUMMARY","A"].includes(e.target.tagName)){e.preventDefault();get("play").click();}
+});
+function buildTable(){
+  const metrics=spec.metrics||{},table=get("table");
+  for(const kind of kinds){
+    const m=metrics[kind]||{},row=document.createElement("tr");
+    const pct=Number.isFinite(m.musicEnergyPct)?m.musicEnergyPct.toFixed(1)+"%":"—";
+    const margin=Number.isFinite(m.voiceBandMarginDb)?(m.voiceBandMarginDb>0?"+":"")+m.voiceBandMarginDb.toFixed(1)+" dB":"—";
+    for(const v of [letters[kind]+" "+names[kind],pct,margin]){const cell=document.createElement("td");cell.textContent=v;row.append(cell);}
+    table.append(row);
+  }
+  const span=Number.isFinite(metrics.evaluationSec)?"评估窗共 "+seconds(metrics.evaluationSec)+" 秒。":"";
+  get("measure").textContent=span+"能量以原曲为基准。余量越高，表示选定频带中对白相对音乐越强。";
+  if(spec.selection){
+    const s=spec.selection,status={met:"两项目标均达到",best_effort:"候选中没有同时达标的方案",insufficient_evidence:"有效信号不足，待人工复听"};
+    get("selection-note").textContent="目标为对白频带余量 ≥ "+s.targetMarginDb+" dB，音乐保留 ≥ "+s.minMusicPct+"%。实测选择「"+(profileNames[s.selected]||s.selected)+"」，"+(status[s.outcome]||"待复听")+"。";
+    get("selection").hidden=false;
+    for(const candidate of s.candidates||[]){
+      const row=document.createElement("tr"),energy=candidate.musicEnergyPct,margin=candidate.voiceBandMarginDb;
+      const values=[profileNames[candidate.id]||candidate.id,Number.isFinite(energy)?energy.toFixed(1)+"%":"—",Number.isFinite(margin)?margin.toFixed(1)+" dB":"—",candidate.meets===true?"是":candidate.meets===false?"否":"—"];
+      for(const v of values){const cell=document.createElement("td");cell.textContent=v;row.append(cell);}get("candidates").append(row);
+    }
+    get("fixed-target").textContent="B 全频基准"+(s.baselineMeets===true?"也达到两项目标。":s.baselineMeets===false?"未同时达到两项目标。":"暂无有效判定。");
+  }
+}
+const canvas=get("heat"),graph=canvas.getContext("2d"),back=document.createElement("canvas");
+const area={x:50,y:14,w:0,h:0};
+function compactHz(hz){return hz>=1000?Number((hz/1000).toFixed(2))+"kHz":Math.round(hz)+"Hz";}
+function rebuildGraph(){
+  const w=Math.max(140,Math.round(canvas.clientWidth)),h=Math.max(100,Math.round(canvas.clientHeight));
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  back.width=canvas.width=Math.round(w*dpr);back.height=canvas.height=Math.round(h*dpr);
+  const g=back.getContext("2d");g.scale(dpr,dpr);g.fillStyle="#111913";g.fillRect(0,0,w,h);
+  area.w=w-area.x-8;area.h=h-area.y-31;
+  const rows=Math.max(1,bands.length),rowHeight=area.h/rows;
+  g.font="10px Consolas,monospace";g.textAlign="right";g.textBaseline="middle";
+  for(let j=0;j<rows;j++){
+    const y=area.y+(rows-1-j)*rowHeight;
+    g.fillStyle="#26382c";g.fillRect(area.x,y,area.w,rowHeight-1);
+    g.fillStyle="#bac8b2";g.fillText(bands[j]?compactHz(bands[j].lowHz):"",area.x-5,y+rowHeight/2);
+  }
+  const maxScale=({light:5,balanced:9,strong:13})[spec.profile]||9;
+  get("scale").textContent=spec.profile==="original"?"0 dB · 旁路":"0–"+maxScale+" dB";
+  for(let i=0;i<frames.length;i++){
+    const f=frames[i],t=clamp(f.t,0,duration),next=clamp(frames[i+1]?.t??duration,t,duration);
+    const x=area.x+area.w*t/duration,dx=Math.max(.5,area.w*(next-t)/duration);
+    for(let j=0;j<rows;j++){
+      const db=Math.max(0,f.cutDb?.[j]||0);if(db<.05)continue;
+      const v=clamp(db/maxScale,0,1);
+      g.fillStyle="rgb("+[37+205*v,56+133*v,44+74*v].map(Math.round).join(",")+")";
+      g.fillRect(x,area.y+(rows-1-j)*rowHeight,dx+.3,rowHeight-1);
+    }
+  }
+  g.textBaseline="bottom";g.fillStyle="#bfc9b5";
+  for(let k=0;k<=4;k++){g.textAlign=k===4?"right":k===0?"left":"center";g.fillText(Number((duration*k/4).toFixed(1))+" s",area.x+area.w*k/4,h);}
+  updateCursor();
+}
+function updateCursor(){
+  const t=position();get("at").textContent=seconds(t);get("seek").value=String(t);
+  const scale=canvas.width/Math.max(1,canvas.clientWidth);
+  graph.setTransform(1,0,0,1,0,0);graph.drawImage(back,0,0);
+  graph.setTransform(scale,0,0,scale,0,0);const x=area.x+area.w*t/duration;
+  graph.strokeStyle="#f7f6dc";graph.lineWidth=1.5;graph.beginPath();graph.moveTo(x,area.y-4);graph.lineTo(x,area.y+area.h+3);graph.stroke();
+}
+canvas.onclick=e=>{const x=e.clientX-canvas.getBoundingClientRect().left;seekTo((x-area.x)*duration/area.w,false);};
+function buildSpots(){
+  const list=get("hotspots");
+  if(!spots.length){const p=document.createElement("p");p.className="hint";p.textContent="当前素材没有达到热区阈值，可直接试听整段。";list.append(p);}
+  let extra;
+  if(spots.length>4){
+    const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="其余 "+(spots.length-4)+" 个区间";
+    extra=document.createElement("div");extra.className="hotspots";details.append(summary,extra);list.after(details);
+  }
+  spots.forEach((spot,i)=>{
+    const b=button(seconds(spot.startSec)+"–"+seconds(spot.endSec)+" s");
+    b.setAttribute("aria-label","从 "+seconds(spot.startSec)+" 秒附近开始回听");
+    b.onclick=()=>{spotIndex=i;list.parentElement.querySelectorAll(".hotspots button").forEach((item,k)=>item.classList.toggle("active",k===spotIndex));seekTo(Math.max(0,spot.startSec-.2),true);};
+    (i>=4&&extra?extra:list).append(b);
+  });
+}
+get("title").textContent=spec.title||"对白与配乐";document.title=get("title").textContent+" · 三版对听";
+get("duration").textContent=seconds(duration);get("music").textContent=spec.sources?.music||"—";get("voice").textContent=spec.sources?.voice||"—";
+get("voice-at").textContent=Number.isFinite(spec.voiceAt)?seconds(spec.voiceAt)+(Number.isFinite(spec.voiceEnd)?"–"+seconds(spec.voiceEnd):"")+" 秒":"—";
+get("release").textContent=Number.isFinite(spec.releaseAt)?seconds(spec.releaseAt)+" 秒":"—";
+get("profile").textContent=profileNames[spec.profile]||spec.profile||"—";
+for(const k of kinds){const a=document.createElement("a");a.className="file";a.href=spec.files[k];a.textContent=letters[k]+" "+names[k];get("downloads").append(a);}
+if(spec.files.musicOnly){const a=document.createElement("a");a.href=spec.files.musicOnly;a.textContent="C 仅音乐";get("downloads").append(a);}
+renderChoices();redrawBlind();buildTable();buildSpots();new ResizeObserver(rebuildGraph).observe(canvas);rebuildGraph();
+function tick(){if(playing)updateCursor();requestAnimationFrame(tick);}requestAnimationFrame(tick);
+</script></body></html>

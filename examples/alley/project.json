@@ -1,0 +1,70 @@
+{
+  "title": "夜巷追逐",
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "firstBeatSec": 0,
+  "loopBeats": 16,
+  "initial": "patrol",
+  "stems": [
+    {
+      "id": "night",
+      "file": "night.wav"
+    },
+    {
+      "id": "lantern",
+      "file": "lantern.wav"
+    },
+    {
+      "id": "pursuit",
+      "file": "pursuit.wav"
+    }
+  ],
+  "states": [
+    {
+      "id": "patrol",
+      "label": "巡夜",
+      "gains": {
+        "night": 0.9,
+        "lantern": 0.85,
+        "pursuit": 0
+      }
+    },
+    {
+      "id": "chase",
+      "label": "追逐",
+      "gains": {
+        "night": 1,
+        "lantern": 1,
+        "pursuit": 1
+      }
+    }
+  ],
+  "rules": [
+    {
+      "event": "被发现",
+      "from": "*",
+      "to": "chase",
+      "grid": "bar",
+      "delayBeats": 0,
+      "fadeBeats": 1
+    },
+    {
+      "event": "脱险",
+      "from": "*",
+      "to": "patrol",
+      "grid": "bar",
+      "delayBeats": 0,
+      "fadeBeats": 1
+    }
+  ],
+  "events": [
+    {
+      "at": 3.2,
+      "event": "被发现"
+    },
+    {
+      "at": 7.2,
+      "event": "脱险"
+    }
+  ]
+}

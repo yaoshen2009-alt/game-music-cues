@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>关卡配乐工作台 · 随行配乐</title>
+<style>
+:root{color-scheme:dark;--bg:#131912;--surface:#1b231a;--raised:#273025;--line:#414d3e;--fg:#f0f2df;--muted:#b3bdad;--accent:#f6cf84;--mint:#addcc3;--coral:#f29e81;--blue:#a3b9e8;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--fg)}
+main{max-width:1180px;margin:auto;padding:0 clamp(14px,4vw,54px) 48px}header{border-bottom:1px solid var(--line);padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}
+.brand{font-weight:700;display:flex;align-items:center;gap:10px;color:var(--fg)}.brand:before{content:"";width:26px;height:22px;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px);clip-path:polygon(0 40%,16% 30%,32% 0,47% 27%,66% 13%,82% 39%,100% 47%,100% 68%,83% 74%,67% 98%,50% 70%,32% 96%,18% 71%,0 65%)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,46px);line-height:1.15;font-weight:690;letter-spacing:-.035em}h2{font-size:20px;line-height:1.25}h3{font-size:15px}button,input,select{font:inherit;color:inherit}button, .file,select,input[type=text],input[type=number]{border:1px solid var(--line);border-radius:6px;background:var(--raised);font-size:13px;padding:7px 10px;max-width:100%;min-height:34px}
+button,.file,select{cursor:pointer}button:hover:enabled,.file:hover{border-color:var(--accent)}button:disabled{opacity:.52;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,.file:focus-within,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#262410;border-color:var(--accent);font-weight:700}button.secondary{border-color:#89af96;color:var(--mint)}.segment{display:inline-flex;gap:3px;background:#11170f;padding:3px;border:1px solid var(--line);border-radius:8px}.segment button{border:0;background:transparent;font-weight:650;padding:5px 11px}.segment [aria-pressed=true]{background:var(--mint);color:#15271d}.compact{padding:3px 7px;min-height:26px}.row,.titlebar,.form-actions,.transport,.actions,.track-target{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between,.titlebar,.transport{justify-content:space-between}.titlebar{align-items:flex-end;padding:22px 0 18px}.subtitle,.helper,.small,.meta{color:var(--muted);font-size:13px}.subtitle{margin-top:7px}.clock,.num,.meta,output{font-variant-numeric:tabular-nums}.clock{font:clamp(25px,4vw,37px)/1.1 var(--mono);color:var(--accent);white-space:nowrap}.clock small{font-size:13px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:17px;min-width:0}.transport{margin:0 0 12px}.player{padding:14px 16px}.audio-area{border:1px solid var(--line);border-radius:8px;background:#151c14;overflow:hidden}.audio-area canvas{display:block;width:100%;height:156px;touch-action:pan-y;cursor:crosshair}input[type=range],input[type=checkbox]{accent-color:var(--accent)}.scrub{display:flex;align-items:center;gap:12px;padding:5px 9px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.scrub input{flex:1;min-width:50px}.score-note{margin-top:9px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:13px;margin-top:13px}.panel-head{margin-bottom:13px}.panel-head p{margin-top:5px}.panel-head .row{margin-bottom:7px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:0}.field input,.field select{width:100%;color:var(--fg)}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:9px 0}.ints{grid-template-columns:repeat(3,minmax(0,1fr))}.track-group{border:0;padding:0;margin:12px 0}.track-group legend{font-size:13px;font-weight:650;margin-bottom:4px}.track-target{border-bottom:1px solid #354032;display:grid;grid-template-columns:minmax(55px,.9fr) auto minmax(66px,1.4fr) 38px;font-size:13px;min-height:30px;gap:8px}.dot{display:inline-block;width:8px;height:8px;background:var(--dot);border-radius:50%;margin-right:7px}.track-target label{color:var(--muted);font-size:12px}.track-target input[type=range]{width:100%}.track-target output{text-align:right;font-family:var(--mono);font-size:12px}.form-actions{margin-top:12px}.event-list,.diary{list-style:none;margin:8px 0 0;padding:0;max-height:236px;overflow:auto;scrollbar-width:thin}.event-list li,.diary li{display:flex;gap:8px;align-items:baseline;padding:5px 2px;border-bottom:1px solid #364033;font-size:13px}.event-list li span:nth-child(2),.diary li span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}.stamp{font-family:var(--mono);color:var(--muted);min-width:48px}.diary li[data-status=cancelled] span:last-child{color:var(--coral)}.diary li[data-status=applied] span:last-child{color:var(--mint)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}summary{cursor:pointer;font-weight:600;font-size:14px}.event-form{display:grid;grid-template-columns:minmax(60px,.55fr) minmax(90px,1.2fr) auto;gap:6px;align-items:end;margin:10px 0 6px}.event-form .field{min-width:0}.record-input{margin-top:10px}.io{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:15px;margin-top:16px}.io h2{font-size:16px}.file{position:relative;overflow:hidden;display:inline-block}.file input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.notice{position:sticky;bottom:9px;margin:12px 0 0;background:#422e24;color:#ffe7ce;border:1px solid #945e44;border-radius:7px;padding:8px 12px}.message{color:var(--mint);font-size:13px;margin-top:6px;min-height:20px}.scope{color:var(--accent)}[hidden]{display:none!important}.time-scale{font-size:12px;color:var(--muted)}#dur{max-width:85px}label.quiet{font-size:12px;color:var(--muted)}button.danger{color:#efb5a3}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.player,.panel{padding:12px}.titlebar{padding:17px 0 13px}.audio-area canvas{height:146px}.panel-head{margin-bottom:9px}.transport{align-items:start;gap:7px}.segment button{padding:4px 7px}.event-list{max-height:200px}}
+@media(max-width:440px){main{padding-left:10px;padding-right:10px}.titlebar{align-items:center}.clock{font-size:21px}.clock small{display:block;text-align:right}.inputs{gap:7px}.ints{grid-template-columns:repeat(3,minmax(0,1fr))}.event-form{grid-template-columns:minmax(48px,.6fr) minmax(80px,1fr) auto}.scope{font-size:12px}.small{font-size:12px}button,.file,select{padding:6px 8px}.track-target{gap:5px}.io .row{gap:5px}}
+</style>
+<style>
+.music-source{margin-bottom:12px;padding:12px 16px}.music-source .row{justify-content:space-between}.music-source strong{font-size:14px}
+.music-source .source-name{overflow-wrap:anywhere}.music-source .file.import-action{border-color:var(--accent);color:var(--accent);font-weight:700;white-space:nowrap}
+.music-import{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.music-import audio{display:block;width:100%;max-width:560px;height:35px;margin:7px 0}
+.music-settings{display:grid;grid-template-columns:repeat(4,minmax(85px,1fr));gap:10px;max-width:620px;margin:10px 0}
+.music-import .buttons,.music-source .source-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.music-import .source-feedback{font-size:13px;color:var(--mint);margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:550px){.music-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.music-source{padding:10px}.music-source .source-actions{width:100%}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">随行配乐</div><span>关卡配乐工作台</span></header>
+<div class="titlebar"><div><h1 id="title">关卡配乐工作台</h1><p class="subtitle" id="brief"></p><p class="meta" id="meta"></p></div>
+<div class="clock"><span id="time">0.00</span><small> / <span id="end">0</span> 秒</small></div></div>
+<section class="music-source panel" aria-label="游戏音乐素材">
+<div class="row"><div><strong>当前音乐</strong> <span class="source-name" id="music-name"></span><p class="small" id="music-info"></p></div>
+<div class="source-actions"><label class="file import-action">导入自己的 BGM<input id="bgm-file" type="file" aria-label="导入自己的 BGM" accept=".wav,.mp3,.m4a,.ogg,.flac,audio/*"></label><button id="music-restore" class="compact" hidden>恢复打开时的音乐</button></div></div>
+<p id="music-status" class="message" role="status" hidden></p>
+<div class="music-import" id="bgm-panel" hidden>
+<strong id="bgm-chosen"></strong><audio id="bgm-preview" controls preload="metadata" aria-label="原文件试听"></audio>
+<label class="field">如何使用这段音乐<select id="bgm-mode"><option value="fixed">保留固定 BGM，用游戏事件调节原声</option><option value="accent">保留原曲，并叠加低鼓、打击和回声</option></select></label>
+<div class="music-settings"><label class="field" data-for-mode="accent">曲速 BPM<input type="number" id="bgm-bpm" min="50" max="210" step="any"></label>
+<label class="field" data-for-mode="accent">拍号<select id="bgm-meter"><option value="4">4/4</option><option value="3">3/4</option></select></label>
+<label class="field"><span id="offset-label">片段起点（秒）</span><input type="number" id="bgm-offset" min="0" step="any" value="0"></label>
+<label class="field" data-for-mode="accent">循环小节数<input type="number" id="bgm-bars" min="1" max="16" step="1"></label>
+<label class="field" data-for-mode="fixed">取用时长（秒）<input type="number" id="bgm-seconds" min=".05" max="32" step="any"></label></div>
+<div class="buttons"><button class="compact" id="tap-bpm">跟着原曲打拍</button><button class="compact" id="bgm-mark">把播放位置设为起点</button></div>
+<p class="source-feedback" id="bgm-span" role="status"></p>
+<p class="helper" id="bgm-help"></p>
+<label class="quiet"><input type="checkbox" id="bgm-static"> A 使用固定原曲循环，与 B 的游戏反馈对听</label>
+<div class="form-actions"><button id="bgm-apply" class="primary" disabled>应用这段音乐并试听</button><button id="bgm-close">收起</button></div>
+</div></section>
+<section class="panel player" aria-label="配乐回放">
+<div class="transport"><div class="row"><button id="play" class="primary">▶ 播放遭遇</button><button id="restart">从头重放</button></div>
+<div class="segment" aria-label="同一遭遇的两个配乐版本"><button id="mode-a" aria-pressed="false">A · 原方案</button><button id="mode-b" aria-pressed="true">B · 我的编排</button></div></div>
+<div class="audio-area"><canvas id="timeline" role="img" aria-label="四条配乐分轨的强度随游戏事件变化，点击可定位"></canvas>
+<label class="scrub">定位<input id="seek" aria-label="回放位置" type="range" min="0" max="1" step="0.01" value="0"><span id="version">B · 我的编排</span></label></div>
+<p id="compare" class="score-note"></p><details id="review-box"><summary id="review-title">对照关卡目标</summary><ul id="checks" class="diary"></ul></details>
+</section>
+<div class="grid">
+<section class="panel"><div class="panel-head"><div class="row between"><h2>写配乐规则</h2><span class="small scope">编辑 B 方案</span></div>
+<p class="helper">让指定的乐器响应游戏事件。保存后，直接切到 A 听差别。</p></div>
+<div class="row"><label for="rules" class="sr">选择一条规则</label><select id="rules" style="flex:1"></select><button id="new-rule">新建规则</button></div>
+<form id="rule-form"><div class="inputs"><label class="field">规则名字<input id="rule-label" type="text" required maxlength="80"></label><label class="field">听到哪个事件<input id="rule-event" type="text" required list="events" autocomplete="off"></label></div>
+<div class="inputs ints"><label class="field">持续几秒<input id="after" type="number" min="0" step="any" required></label><label class="field">对齐位置<select id="align"><option value="immediate">立刻</option><option value="beat">下一拍</option><option value="bar">下一小节</option></select></label><label class="field"><span id="fade-unit">淡变几拍</span><input id="fade" type="number" min="0" step="any" required></label></div>
+<label class="field">等待中遇到哪些事件就撤回<input id="cancel" type="text" list="events" placeholder="可留空；多个事件用逗号隔开" autocomplete="off"></label>
+<fieldset class="track-group"><legend>这条规则要动哪些乐器</legend><div id="targets"></div></fieldset>
+<div class="form-actions"><button class="primary" type="submit" id="save-rule">保存规则并试听 B</button><button id="delete-rule" class="danger" type="button">移除规则</button></div></form>
+<details><summary>设置开场时的音乐</summary><form id="initial-form"><div class="inputs"><label class="field">B 方案名字<input id="project-name" type="text" required></label></div><div id="opening" class="inputs"></div><button class="secondary" type="submit">应用开场混音</button></form></details>
+</section>
+<section class="panel"><div class="panel-head"><div class="row between"><h2>游戏事件</h2><span id="take-name" class="small"></span></div><p class="helper">A、B 使用同一份事件记录。点时间可以跳到当时。</p></div>
+<ul id="event-list" class="event-list"></ul>
+<details id="event-editor"><summary>编排或录一段遭遇</summary>
+<form class="event-form" id="event-form"><label class="field">时间（秒）<input id="event-at" type="number" step="any" min="0" required></label><label class="field">游戏事件<input id="event-key" type="text" list="events" required autocomplete="off" placeholder="输入或选择"></label><button id="event-submit" type="submit">添加事件</button></form><button type="button" id="cancel-edit" class="compact" hidden>取消编辑事件</button>
+<div class="row"><label class="quiet" for="dur">回放长度（秒）</label><input id="dur" type="number" min="0.1" step="any"><button id="set-dur" class="compact">应用</button></div>
+<div class="record-input"><button id="record">录制新遭遇</button> <button id="discard" hidden>放弃录制</button><p id="rec-hint" class="small">录制时点事件按钮，工作台会记下触发时刻。</p><div class="actions" id="live-keys" hidden></div></div>
+</details>
+<details open><summary>音乐为什么这样变</summary><ul id="log" class="diary"></ul></details>
+</section></div>
+<div class="io"><h2>保存与接入</h2><div class="row"><button id="undo" disabled>撤销修改</button><button id="export-audio" class="secondary">导出当前回放 WAV</button><button id="export-project">导出 B 规则</button><label class="file">载入 B 规则<input type="file" id="import-project" aria-label="载入 B 规则" accept=".json,application/json"></label><button id="export-take">导出游戏事件</button><label class="file">载入游戏事件<input type="file" id="import-take" aria-label="载入游戏事件" accept=".json,application/json"></label></div></div>
+<button type="button" id="export-studio" class="secondary">保存可再次打开的工作台</button>
+<p id="message" class="message" role="status"></p><div id="error" class="notice" role="alert" hidden></div>
+<datalist id="events"></datalist>
+</main>
+<script type="application/json" id="data">__DIRECTOR_DATA__</script>
+<script>__DIRECTOR_RULES__</script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const portableShell=document.documentElement.cloneNode(true);
+portableShell.querySelector("#data").textContent="";
+const tracks = ["theme","bass","drums","color"];
+const colors = {theme:"#f6cf84",bass:"#addcc3",drums:"#f29e81",color:"#a3b9e8"};
+const titles = Object.assign({theme:"主题",bass:"低音",drums:"鼓组",color:"点缀"},data.roles);
+const builtInNames = {spotted:"被发现",hidden:"躲回掩体",detected:"被发现",lost:"摆脱敌人",safe:"回到安全区",alarm:"触发警报",clear:"解除警报",encounter:"遇到敌人",defeated:"击败敌人",won:"通关",victory:"胜利",alert:"暴露",hide:"躲藏",combat:"交战",danger:"进入危险区"};
+const eventNames = Object.assign({},builtInNames,data.eventLabels);
+const own = (s,k) => Object.prototype.hasOwnProperty.call(s,k);
+const titleOf = k => typeof titles[k] === "string" ? titles[k] : titles[k]?.label || k;
+const nameOf = event => own(eventNames,event) ? eventNames[event] : event;
+const copy = value => JSON.parse(JSON.stringify(value));
+const timeText = n => Number(n.toFixed(2)).toString();
+const versionName = {a:"A · 原方案",b:"B · 我的编排"};
+let baseline = data.baseline, project = copy(data.project), take = copy(data.take), mode = "b";
+let results, paths, playing = false, loading = false, savedAt = 0, origin = 0, ctx, decoded, session, pendingStart = 0;
+let originalTake, rec = false, selectedId, ruleDraft = false;
+let editingEvent=null;
+const history=[];
+let lastVisible = -1, lastTick = 0;
+function note(s){$("message").textContent=s;}
+function signal(e){$("error").hidden=!e;$("error").textContent=e ? (e.message || String(e)) : "";}
+function create(tag,text,className){const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node;}
+function button(text,fn,label,kind="compact"){const node=create("button",text,kind);node.type="button";if(label)node.setAttribute("aria-label",label);node.onclick=fn;return node;}
+function safe(fn){return async (...args)=>{signal(null);try{return await fn(...args)}catch(e){signal(e)}}}
+function validate(p,t){MusicDirector.validate(p,t);}
+function compatible(p,base=baseline){
+ if(p.bpm!==base.bpm || p.meter!==base.meter)throw Error("规则的速度和拍号须与当前工程一致。");
+}
+const interpolate = GameMixPlan.level;
+const level = GameMixPlan.at;
+function indexAt(list,t){let low=0,high=list.length;while(low<high){const m=(low+high)>>1;if(list[m].at<=t)low=m+1;else high=m}return Math.max(0,low-1)}
+function calculate(p,t,base=baseline){
+ validate(p,t);compatible(p,base);validate(base,t);
+ if(t.duration>180||t.events.length>5000)throw Error("每段遭遇最多 180 秒、5000 个游戏事件。");
+ const runs={a:MusicDirector.simulate(base,t),b:MusicDirector.simulate(p,t)};
+ return {runs,curve:{a:GameMixPlan.curves(base,runs.a.changes),b:GameMixPlan.curves(p,runs.b.changes)}};
+}
+function update(p,t,remember=true){
+ const valid=calculate(p,t);
+ const now=where();
+ const old=playing?Object.fromEntries(tracks.map(id=>[id,level(paths[mode][id],now)])):null;
+ if(remember&&results&&!rec){history.push({project,take});if(history.length>20)history.shift()}
+ if(t!==take)endEventEdit();
+ project=p;take=t;results=valid.runs;paths=valid.curve;
+ savedAt=Math.min(now,t.duration);
+ if(playing){if(now>=t.duration)stopAt(t.duration);else schedule(now,old)}
+ refresh();
+}
+function where(){return playing?Math.max(0,Math.min(take.duration,ctx.currentTime-origin)):savedAt}
+function release(){
+ if(!session)return;
+ for(const source of session.sources){try{source.stop()}catch{}source.disconnect()}
+ session.bus.disconnect();session=null;
+}
+function stopAt(position){pendingStart++;loading=false;savedAt=Math.max(0,Math.min(take.duration,position));playing=false;release();syncTransport();showMoment();}
+function syncTransport(){
+ $("play").textContent=loading?"载入音轨…":playing?"Ⅱ 暂停":"▶ 播放遭遇";$("play").disabled=rec||loading;$("restart").disabled=rec||loading;
+ $("mode-a").disabled=rec;$("mode-b").disabled=rec;$("seek").disabled=rec;
+ $("version").textContent=versionName[mode];for(const k of ["a","b"])$("mode-"+k).setAttribute("aria-pressed",String(k===mode));
+}
+function bytesOf(s){
+ const raw=atob(s), bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return bytes;
+}
+function decode(s){return ctx.decodeAudioData(bytesOf(s).buffer)}
+async function prepare(){
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+ await ctx.resume();
+ if(!decoded){
+   const loadingBank=Promise.all(tracks.map(k=>decode(data.stems[k])));
+   decoded=loadingBank;
+   loadingBank.catch(()=>{if(decoded===loadingBank)decoded=null});
+ }
+ return decoded;
+}
+function schedule(t,switchedFrom=null){
+ if(!session)return;
+ const now=ctx.currentTime;
+ const offset=Math.max(now,origin+t);
+ for(const [i,id] of tracks.entries()){
+   const param=session.gains[i].gain,list=paths[mode][id],idx=indexAt(list,t),active=list[idx];
+   param.cancelScheduledValues(now);
+   const endSlice=switchedFrom?Math.min(t+.018,list[idx+1]?.at??Infinity):t;
+   const point=Math.max(t,endSlice);
+   param.setValueAtTime(switchedFrom?switchedFrom[id]:level(list,t),offset);
+   if(point>t)param.linearRampToValueAtTime(level(list,point),offset+point-t);
+   function enqueue(s,start,next){
+     const end=Math.min(s.end,next,take.duration);
+     if(end>start)param.linearRampToValueAtTime(interpolate(s,end),origin+end);
+   }
+   enqueue(active,point,list[idx+1]?.at??Infinity);
+   for(let n=idx+1;n<list.length;n++){
+     const s=list[n];if(s.at>=take.duration)break;
+     param.setValueAtTime(s.end===s.at?s.to:s.from,origin+s.at);
+     enqueue(s,s.at,list[n+1]?.at??Infinity);
+   }
+ }
+}
+async function startAt(t){
+ $("bgm-preview").pause();
+ const token=++pendingStart;release();savedAt=t;playing=false;loading=true;syncTransport();
+ try{
+   const buffers=await prepare();if(token!==pendingStart)return;
+   const common=buffers[0].duration;if(!(common>0)||buffers.some(b=>Math.abs(b.duration-common)>.001))throw Error("四轨的循环长度不一致。请重新生成工作台。");
+   const when=ctx.currentTime+.035;origin=when-t;
+   const bus=ctx.createGain();bus.gain.value=data.masterGain??1;bus.connect(ctx.destination);
+   session={bus,gains:[],sources:[]};
+   for(const b of buffers){
+     const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=b;src.loop=true;src.loopEnd=b.duration;
+     gain.gain.value=0;src.connect(gain);gain.connect(bus);session.gains.push(gain);session.sources.push(src);
+     src.start(when,t%common);
+   }
+   playing=true;schedule(t);
+ }catch(e){if(token===pendingStart){release();playing=false}throw e}
+ finally{if(token===pendingStart){loading=false;syncTransport();showMoment();}}
+}
+function choose(k){
+ const t=where(),old=Object.fromEntries(tracks.map(id=>[id,level(paths[mode][id],t)]));
+ mode=k;if(playing)schedule(t,old);syncTransport();refreshLogic();showMoment();
+}
+async function seek(t){
+ if(rec)return;
+ t=Math.max(0,Math.min(take.duration,t));if(playing&&t<take.duration)await startAt(t);else stopAt(t);
+}
+function describe(entry){
+ const p=mode==="a"?baseline:project, rule=p.rules.find(r=>r.id===entry.ruleId);
+ const name=rule?.label||entry.ruleId||"动作";
+ if(entry.status==="cancelled")return name+"：被「"+nameOf(entry.event)+"」撤回";
+ if(entry.status==="applied")return name+"："+Object.entries(rule?.layers||{}).map(([k,v])=>titleOf(k)+" "+Math.round(v*100)+"%").join("、");
+ if(entry.status==="expired")return name+"：回放结束，尚未响起";
+ if(entry.status==="ignored"&&entry.reason==="unmatched-event")return "「"+nameOf(entry.event)+"」没有绑定音乐规则";
+ if(entry.status==="ignored")return name+(entry.reason==="already-at-target"?"：乐器已经处于目标强度":"：同一段遭遇重复上报，沿用首次触发");
+ if(entry.status==="scheduled")return name+"：排在 "+timeText(entry.due??entry.at)+" 秒";
+ return nameOf(entry.event||"");
+}
+function count(p,run,focus){
+ const set=new Set(p.rules.filter(r=>r.layers[focus]>0).map(r=>r.id));
+ let value=p.initial[focus],applied=0;
+ for(const c of run.changes){if(own(c.layers,focus)){if(c.layers[focus]>value)applied++;value=c.layers[focus]}}
+ return {applied,
+   cancelled:run.log.filter(x=>set.has(x.ruleId)&&x.status==="cancelled").length};
+}
+let logItems=[];
+function check(c,k){
+ if((c.type==="ceiling"?c.to:c.at)>take.duration)return {passed:false,caption:"超出本次回放"};
+ const p=k==="a"?baseline:project;
+ const result=StudioAssessment.evaluate(p,take,[c],results[k]).checks[0];
+ const caption=c.type==="ceiling"?Math.round(result.actual*100)+"%":result.actual===null?"未触发":timeText(result.actual)+" 秒";
+ return {passed:result.passed,caption};
+}
+function refreshChecks(){
+ const checks=data.checks||[],container=$("checks");$("review-box").hidden=checks.length===0;
+ container.replaceChildren();let a=0,b=0;
+ for(const c of checks){
+   const x=check(c,"a"),y=check(c,"b");if(x.passed)a++;if(y.passed)b++;
+   const row=create("li","");const caption=create("span",c.label);
+   const leftText=create("span","A "+(x.passed?"✓":"×")+" "+x.caption),rightText=create("span","B "+(y.passed?"✓":"×")+" "+y.caption);
+   caption.style.flex="1";rightText.style.flex="none";
+   leftText.style.color=x.passed?"var(--mint)":"var(--coral)";rightText.style.color=y.passed?"var(--mint)":"var(--coral)";
+   row.append(caption,leftText,rightText);container.append(row);
+ }
+ $("review-title").textContent="关卡目标　A "+a+"/"+checks.length+" 项达成　·　B "+b+"/"+checks.length+" 项达成";
+}
+function refreshLogic(){
+ const delayed=project.rules.find(r=>r.after>0&&Object.entries(r.layers).some(([k,v])=>v>project.initial[k]));
+ const focus=delayed?.layers.drums>project.initial.drums?"drums":Object.keys(delayed?.layers||{}).find(k=>delayed.layers[k]>project.initial[k])||"drums";
+ refreshChecks();
+ if(data.audioSource?.type==="fixed-recording"){
+   const describeEnvelope=(p,r)=>{
+     const changes=r.changes.filter(x=>own(x.layers,"theme"));
+     if(!changes.length)return "原声维持 "+Math.round(p.initial.theme*100)+"%";
+     return changes.slice(0,3).map(x=>timeText(x.at)+" 秒调到 "+Math.round(x.layers.theme*100)+"%").join("，")+(changes.length>3?" 等共 "+changes.length+" 次变化":"");
+   };
+   $("compare").textContent="A "+describeEnvelope(baseline,results.a)+"。B "+describeEnvelope(project,results.b)+"。";
+ }else{
+   const a=count(baseline,results.a,focus),b=count(project,results.b,focus);
+   const action=focus==="drums"?"进鼓":"加强"+titleOf(focus);
+   $("compare").textContent="同一段遭遇，A 有 "+a.applied+" 次"+action+"，B 有 "+b.applied+" 次。"+(b.cancelled?"B 在等待期间撤回了 "+b.cancelled+" 次"+action+"。":"播放时切换 A / B，会留在同一时刻。");
+ }
+ const log=results[mode].log.filter(e=>e.status!=="event");
+ const target=$("log");target.replaceChildren();logItems=[];lastVisible=-2;
+ for(const e of log){
+   const li=create("li","");li.dataset.status=e.status;
+   li.append(create("span",timeText(e.at)+"s","stamp"),create("span",describe(e)));target.append(li);logItems.push({at:e.at,node:li});
+ }
+ if(!log.length)target.append(create("li","这段遭遇尚未触发配乐动作。"));
+}
+const lane=$("timeline"),paint=lane.getContext("2d");
+const paper=document.createElement("canvas"),ink=paper.getContext("2d");
+let left=64,plot=540,pad=10,pixel=1;
+function renderChart(){
+ const width=Math.max(100,lane.clientWidth),height=lane.clientHeight;pixel=Math.min(2,window.devicePixelRatio||1);
+ for(const cv of [lane,paper]){cv.width=Math.round(width*pixel);cv.height=Math.round(height*pixel)}
+ const c=ink;c.setTransform(pixel,0,0,pixel,0,0);c.clearRect(0,0,width,height);
+ const compact=width<450, style=getComputedStyle(document.body);
+ left=compact?68:100;plot=width-left-pad;
+ const visible=data.audioSource?.type==="fixed-recording"?["theme"]:tracks;
+ const top=23,step=(height-top-8)/visible.length;
+ const x=t=>left+plot*t/take.duration;const tick=take.duration<=20?2:take.duration<=60?5:Math.max(10,Math.ceil(take.duration/8/10)*10);
+ c.font="11px Consolas, monospace";c.textBaseline="alphabetic";
+ for(let t=0;t<take.duration;t+=tick){
+   if(compact&&Math.ceil(t/tick)%2)continue;
+   const col=x(t);c.fillStyle="#899881";c.fillText(timeText(t)+"s",col+2,12);
+   c.strokeStyle="#32412e";c.beginPath();c.moveTo(col,17);c.lineTo(col,height-5);c.stroke();
+ }
+ for(const e of take.events){
+   const col=x(e.at);c.fillStyle="#bac5a9";c.beginPath();c.moveTo(col-2,16);c.lineTo(col+2,16);c.lineTo(col,20);c.fill();
+ }
+ const curve=paths[mode];
+ for(const [i,id] of visible.entries()){
+   const y=top+(i+1)*step-4, amp=step*.72, vals=curve[id];
+   const points=[[0,level(vals,0)]];
+   for(let j=0;j<vals.length;j++){
+     const seg=vals[j], next=vals[j+1]?.at??take.duration;
+     if(seg.at>take.duration)break;
+     const end=Math.min(take.duration,seg.end,next);
+     points.push([seg.at,seg.from],[seg.at,seg.end<=seg.at?seg.to:seg.from],[end,interpolate(seg,end)]);
+     points.push([Math.min(take.duration,next),interpolate(seg,Math.min(take.duration,next))]);
+   }
+   c.fillStyle=colors[id];c.font=(compact?"11":"12")+"px "+style.fontFamily;
+   c.fillText(titleOf(id),4,y-3,left-8);
+   c.strokeStyle="#34402f";c.beginPath();c.moveTo(left,y);c.lineTo(x(take.duration),y);c.stroke();
+   c.beginPath();c.moveTo(left,y);for(const [t,v] of points)c.lineTo(x(t),y-amp*v);c.lineTo(x(take.duration),y);c.closePath();
+   c.fillStyle=colors[id]+"36";c.fill();c.beginPath();c.strokeStyle=colors[id];c.lineWidth=1.8;
+   points.forEach(([t,v],j)=>j?c.lineTo(x(t),y-amp*v):c.moveTo(x(t),y-amp*v));c.stroke();c.lineWidth=1;
+ }
+}
+function showMoment(){
+ const t=where();$("time").textContent=t.toFixed(2);$("seek").value=t;
+ paint.setTransform(1,0,0,1,0,0);paint.clearRect(0,0,lane.width,lane.height);paint.drawImage(paper,0,0);
+ paint.setTransform(pixel,0,0,pixel,0,0);
+ const x=left+plot*t/take.duration;paint.lineWidth=2;paint.strokeStyle="#f5ddae";paint.beginPath();paint.moveTo(x,17);paint.lineTo(x,lane.clientHeight-4);paint.stroke();
+ let idx=-1;for(let i=0;i<logItems.length&&logItems[i].at<=t+.0001;i++)idx=i;
+ if(lastVisible!==idx){
+   if(logItems[lastVisible])logItems[lastVisible].node.style.background="";
+   if(logItems[idx])logItems[idx].node.style.background="#2d3a2b";
+   lastVisible=idx;
+ }
+}
+function chooseAndDraw(k){choose(k);renderChart();showMoment()}
+function animate(ts){
+ if(playing&&ts-lastTick>=35){
+   lastTick=ts;const t=where();
+   if(t>=take.duration){
+     if(rec)finishRecording(false);else{stopAt(take.duration);note("遭遇回放结束。")}
+   }else showMoment();
+ }
+ requestAnimationFrame(animate);
+}
+function eventIds(){
+ const rules=[...baseline.rules,...project.rules];
+ return [...new Set([...take.events.map(e=>e.event),...rules.flatMap(r=>[r.event,...(r.cancelOn||[])])])];
+}
+function editKey(s){
+ const val=s.trim();if(!val)throw Error("请输入游戏事件名称。");
+ const known=eventIds();
+ if(known.includes(val))return val;
+ return known.find(key=>nameOf(key)===val)||val;
+}
+function drawInputs(){
+ const ids=eventIds();$("events").replaceChildren(...ids.map(id=>{const o=document.createElement("option");o.value=nameOf(id);if(id!==o.value)o.label=id;return o}));
+ $("live-keys").replaceChildren(...ids.map(id=>button(nameOf(id),safe(()=>stamp(id)),"实时触发 "+nameOf(id)))); 
+ const addCustom=button("触发输入框里的事件",safe(()=>stamp(editKey($("event-key").value))),"实时触发自定义事件");$("live-keys").append(addCustom);
+}
+function drawEvents(){
+ const list=$("event-list");list.replaceChildren();
+ for(const {index,e} of take.events.map((e,index)=>({index,e})).sort((a,b)=>a.e.at-b.e.at)){
+   const row=create("li",""),jump=button(timeText(e.at)+"s",safe(()=>seek(e.at)),"跳到 "+timeText(e.at)+" 秒");
+   jump.disabled=rec;jump.classList.add("stamp");
+   const del=button("移除",safe(()=>{const next=copy(take);next.events.splice(index,1);update(project,next);note("已移除一个游戏事件。")}),"移除 "+timeText(e.at)+" 秒的 "+nameOf(e.event));del.disabled=rec;
+   const edit=button("编辑",()=>{editingEvent=e;$("event-editor").open=true;$("event-at").value=e.at;$("event-key").value=nameOf(e.event);
+     $("event-submit").textContent="保存事件";$("cancel-edit").hidden=false;$("event-at").focus();
+   },"编辑 "+timeText(e.at)+" 秒的 "+nameOf(e.event));edit.disabled=rec;
+   row.append(jump,create("span",nameOf(e.event)),edit,del);list.append(row);
+ }
+ if(!take.events.length)list.append(create("li","还没有事件。可以按时间添加，也可以现场录制。"));
+}
+function refresh(){
+ $("title").textContent=data.title||"关卡配乐工作台";
+ document.title=$("title").textContent+" · 关卡配乐工作台";$("brief").textContent=data.brief||"";
+ $("meta").textContent=(data.clock==="seconds"?"游戏事件按秒调度":project.bpm+" BPM　/　"+project.meter+" 拍一小节")+"　/　"+(data.audioSource?.type==="fixed-recording"?"原声增益":tracks.map(titleOf).join(" · "));
+ $("fade-unit").textContent=data.clock==="seconds"?"淡变几秒":"淡变几拍";
+ $("align").options[1].textContent=data.clock==="seconds"?"下一整秒":"下一拍";$("align").options[2].textContent=data.clock==="seconds"?"下个 4 秒边界":"下一小节";
+ refreshMusicInfo();
+ $("end").textContent=timeText(take.duration);$("seek").max=take.duration;$("take-name").textContent=take.name;$("dur").value=take.duration;
+ $("undo").disabled=rec||history.length===0;$("project-name").value=project.name;
+ for(const id of tracks)$("initial-"+id).value=Math.round(project.initial[id]*10000)/100;
+ drawEvents();drawInputs();refreshLogic();syncTransport();renderChart();showMoment();
+}
+function ruleMenu(id){
+ const opts=project.rules.map(r=>{const o=document.createElement("option");o.value=r.id;o.textContent=r.label||r.id;return o});
+ $("rules").replaceChildren(...opts);
+ if(id&&project.rules.some(r=>r.id===id))$("rules").value=id;
+ fillForm(project.rules.find(r=>r.id===$("rules").value));
+}
+function setTrack(id,enabled,level){
+ $("apply-"+id).checked=enabled;$("target-"+id).disabled=!enabled;
+ $("target-"+id).value=Math.round(level*100);$("out-"+id).textContent=enabled?$("target-"+id).value+"%":"保持";
+}
+for(const id of tracks){
+ const row=create("div","","track-target"),caption=create("span",""),role=create("span",titleOf(id)),dot=create("i","","dot");role.id="role-"+id;dot.style.setProperty("--dot",colors[id]);caption.append(dot,role);
+ const check=document.createElement("input");check.type="checkbox";check.id="apply-"+id;check.setAttribute("aria-label","改变"+titleOf(id));
+ const control=create("label"," 改变");control.prepend(check);
+ const range=document.createElement("input");range.type="range";range.min=0;range.max=100;range.step=1;range.id="target-"+id;range.setAttribute("aria-label",titleOf(id)+"目标强度");
+ const out=create("output","");out.id="out-"+id;out.htmlFor=range.id;
+ check.onchange=()=>setTrack(id,check.checked,Number(range.value)/100);range.oninput=()=>{out.textContent=range.value+"%"};
+ row.append(caption,control,range,out);$("targets").append(row);
+ const input=document.createElement("input");input.type="number";input.min=0;input.max=100;input.step="any";input.id="initial-"+id;input.required=true;
+ const field=create("label","","field"),initialLabel=create("span",titleOf(id)+"（%）");initialLabel.id="opening-role-"+id;field.append(initialLabel,input);$("opening").append(field);
+}
+ $("initial-form").onsubmit=safe(evt=>{evt.preventDefault();const next=copy(project);next.name=$("project-name").value.trim();for(const id of tracks)next.initial[id]=Number($("initial-"+id).value)/100;
+   update(next,take);chooseAndDraw("b");note("已应用开场混音。");
+ });
+ $("undo").onclick=safe(()=>{const prior=history.pop();if(!prior)return;update(prior.project,prior.take,false);ruleMenu(selectedId);chooseAndDraw("b");note("已撤销上一次修改。")});
+function blankRule(){
+ const ids=new Set(project.rules.map(r=>r.id));let n=1;while(ids.has("custom-"+n))n++;
+ return {id:"custom-"+n,label:"",event:"",cancelOn:[],after:0,grid:"beat",fade:1,layers:{}};
+}
+function fillForm(r){
+ ruleDraft=!r;const v=r||blankRule();selectedId=v.id;
+ $("rule-label").value=v.label??v.id;$("rule-event").value=nameOf(v.event);$("cancel").value=(v.cancelOn||[]).map(nameOf).join(", ");
+ $("after").value=v.after??0;$("align").value=v.grid??"immediate";$("fade").value=v.fade??0;$("delete-rule").disabled=ruleDraft;
+ for(const id of tracks)setTrack(id,own(v.layers,id),v.layers[id]??.6);
+}
+$("rules").onchange=()=>fillForm(project.rules.find(r=>r.id===$("rules").value));
+$("new-rule").onclick=()=>{fillForm(null);$("rules").selectedIndex=-1;$("rule-label").focus();note("新规则会添加到 B 方案。")};
+$("rule-form").onsubmit=safe(evt=>{
+ evt.preventDefault();const next=copy(project),layers={};for(const id of tracks)if($("apply-"+id).checked)layers[id]=Number($("target-"+id).value)/100;
+ const item={id:selectedId,label:$("rule-label").value.trim(),event:editKey($("rule-event").value),after:Number($("after").value),grid:$("align").value,
+   fade:Number($("fade").value),cancelOn:[...new Set($("cancel").value.split(/[,，、；;]/).map(x=>x.trim()).filter(Boolean).map(editKey))],layers};
+ if(!Object.keys(layers).length)throw Error("请勾选至少一条要改变的乐器轨。强度调到 0% 会让它退出。");
+ const i=next.rules.findIndex(r=>r.id===item.id);if(i>=0)next.rules[i]=item;else next.rules.push(item);
+ update(next,take);ruleMenu(item.id);chooseAndDraw("b");note("已保存「"+item.label+"」。"+(playing?"继续在相同时刻试听 B。":"点「播放遭遇」听新方案。"));
+});
+$("delete-rule").onclick=safe(()=>{const next=copy(project);next.rules=next.rules.filter(r=>r.id!==selectedId);update(next,take);ruleMenu();chooseAndDraw("b");note("规则已从 B 方案移除。")});
+function endEventEdit(){editingEvent=null;$("event-submit").textContent="添加事件";$("cancel-edit").hidden=true;}
+$("cancel-edit").onclick=()=>{endEventEdit();$("event-at").value=timeText(where());$("event-key").value=""};
+$("event-form").onsubmit=safe(evt=>{evt.preventDefault();if(rec)throw Error("录制期间请使用实时事件按钮。");const t=Number($("event-at").value),key=editKey($("event-key").value);
+ const next=copy(take);const index=take.events.indexOf(editingEvent);
+ if(index<0)next.events.push({at:t,event:key});else next.events[index]={at:t,event:key};
+ next.events.sort((a,b)=>a.at-b.at);update(project,next);note("已"+(index<0?"加入":"更新")+" "+timeText(t)+" 秒的「"+nameOf(key)+"」。");
+});
+$("set-dur").onclick=safe(()=>{if(rec)throw Error("请先结束录制。");if(!$("dur").value.trim())throw Error("请输入回放长度。");
+ const next={...take,duration:Number($("dur").value)};update(project,next);note("回放时长已更新。");
+});
+function stamp(id){
+ if(!rec||!playing)return;const next=copy(take);next.events.push({at:Number(where().toFixed(3)),event:id});update(project,next);note("已记录「"+nameOf(id)+"」。");
+}
+function recUi(){
+ $("record").textContent=rec?"结束并保留录制":"录制新遭遇";$("discard").hidden=!rec;$("live-keys").hidden=!rec;
+ $("rec-hint").textContent=rec?"现在点按钮触发游戏事件。到回放末尾会自动保存本次录制。":"录制时点事件按钮，工作台会记下触发时刻。";
+ for(const n of [$("event-form").querySelector("button"),$("set-dur"),$("import-take"),$("import-project"),$("dur"),$("bgm-file"),$("music-restore")])n.disabled=rec;
+}
+async function startRecording(){
+ if(rec)return;const prior=take;stopAt(0);const fresh={...copy(take),name:"现场录制",events:[]};
+ update(project,fresh,false);originalTake=prior;rec=true;recUi();chooseAndDraw("b");drawEvents();syncTransport();
+ try{await startAt(0);note("录制已开始，点事件按钮触发。");}
+ catch(e){finishRecording(true);throw e}
+}
+function finishRecording(discard){
+ if(!rec)return;const at=where();stopAt(0);rec=false;
+ const completed=discard?originalTake:{...take,duration:Math.min(take.duration,Math.max(at,take.events.at(-1)?.at??0,1))};
+ if(!discard){history.push({project,take:originalTake});if(history.length>20)history.shift()}
+ originalTake=null;recUi();update(project,completed,false);note(discard?"已恢复录制前的事件。":"已保存现场录制，可切换 A / B 回听。");
+}
+$("record").onclick=safe(()=>rec?finishRecording(false):startRecording());$("discard").onclick=safe(()=>finishRecording(true));
+$("play").onclick=safe(()=>playing?stopAt(where()):startAt(savedAt>=take.duration?0:savedAt));
+$("restart").onclick=safe(()=>startAt(0));$("mode-a").onclick=()=>chooseAndDraw("a");$("mode-b").onclick=()=>chooseAndDraw("b");
+$("seek").oninput=safe(()=>seek(Number($("seek").value)));
+lane.onpointerdown=safe(e=>{const pos=e.clientX-lane.getBoundingClientRect().left;return seek((pos-left)/plot*take.duration)});
+function download(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);note("已导出 "+name+"。");
+}
+function save(value,name){download(new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json;charset=utf-8"}),name)}
+function waveSource(base64){
+ const bytes=bytesOf(base64),view=new DataView(bytes.buffer);let rate,channels,pcm;
+ for(let at=12;at+8<=view.byteLength;){
+   const size=view.getUint32(at+4,true),offset=at+8,id=String.fromCharCode(...bytes.subarray(at,at+4));
+   if(id==="fmt "){rate=view.getUint32(offset+4,true);channels=view.getUint16(offset+2,true)}
+   if(id==="data")pcm=new DataView(view.buffer,offset,size);
+   at=offset+size+(size%2);
+ }
+ if(!pcm||!channels||!rate)throw Error("音轨缺少 PCM 音频数据。");
+ return {pcm,rate,channels,frames:pcm.byteLength/channels/2};
+}
+function waveHeader(frames,rate,channels){
+ const bytes=new ArrayBuffer(44+frames*channels*2),v=new DataView(bytes);
+ const text=(at,s)=>{for(let i=0;i<s.length;i++)v.setUint8(at+i,s.charCodeAt(i))};
+ text(0,"RIFF");v.setUint32(4,bytes.byteLength-8,true);text(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);
+ v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);
+ v.setUint16(34,16,true);text(36,"data");v.setUint32(40,bytes.byteLength-44,true);return v;
+}
+let pcmTracks;
+async function exportAudio(){
+ const btn=$("export-audio");btn.disabled=true;
+ try{
+   const plan=tracks.map(k=>paths[mode][k]),duration=take.duration,version=mode.toUpperCase(),gain=data.masterGain??1;
+   pcmTracks??=tracks.map(k=>waveSource(data.stems[k]));
+   const exportTracks=pcmTracks;
+   const {rate,channels,frames}=exportTracks[0],count=Math.round(duration*rate),v=waveHeader(count,rate,channels);
+   const cursor=[0,0,0,0],weights=[0,0,0,0];
+   for(let first=0;first<count;first+=32768){
+     btn.textContent="正在导出 "+Math.round(first/count*100)+"%";await new Promise(r=>setTimeout(r,0));
+     const stop=Math.min(first+32768,count);
+     for(let i=first;i<stop;i++){
+       const t=i/rate,offset=i%frames*channels*2;
+       for(let k=0;k<4;k++){while(cursor[k]+1<plan[k].length&&plan[k][cursor[k]+1].at<=t)cursor[k]++;weights[k]=interpolate(plan[k][cursor[k]],t)*gain}
+       for(let ch=0;ch<channels;ch++){
+         let sample=0;for(let k=0;k<4;k++)sample+=weights[k]*exportTracks[k].pcm.getInt16(offset+ch*2,true);
+         v.setInt16(44+(i*channels+ch)*2,Math.max(-32768,Math.min(32767,Math.round(sample))),true);
+       }
+     }
+   }
+   download(new Blob([v.buffer],{type:"audio/wav"}),version+"-回放.wav");
+ }finally{btn.disabled=false;btn.textContent="导出当前回放 WAV"}
+}
+$("export-audio").onclick=safe(exportAudio);
+$("export-project").onclick=()=>save(project,"music-project.json");$("export-take").onclick=()=>save(take,"game-events.json");
+function importJson(input,fn){input.onchange=safe(async()=>{const f=input.files[0];input.value="";if(!f)return;if(f.size>2*1024*1024)throw Error("设置文件过大，请选择导出的 JSON。");let obj;try{obj=JSON.parse((await f.text()).replace(/^\uFEFF/,""))}catch{throw Error("文件不是可读取的 JSON。")}fn(obj)})}
+importJson($("import-project"),v=>{update(v,take);ruleMenu();chooseAndDraw("b");note("已载入 B 方案规则。")});
+importJson($("import-take"),v=>{update(project,v);note("已载入游戏事件，A / B 使用同一记录。")});
+const bankKeys=["audioTitle","audioSource","sourceType","stems","roles","masterGain","clock"];
+const openingBank=Object.fromEntries(bankKeys.map(k=>[k,data[k]]));
+const openingA=baseline;
+const eventfulA=data.eventfulBaseline||baseline;
+let usingImport=false,chosenClip=null,selectionId=0,pendingFile=false,previewUrl=null,taps=[];
+function musicStatus(message){
+ const n=$("music-status");n.textContent=message;n.hidden=!message;
+}
+function refreshMusicInfo(){
+ const name=data.audioTitle||data.title||"当前工程音源",src=data.audioSource||{};
+ $("music-name").textContent=name;
+ const whereFrom=src.type==="fixed-recording"?"原曲原声":data.sourceType==="mix"?"成品原曲与附加声部":data.sourceType==="stems"?"项目分轨":"可编辑主题";
+ const excerpt=Number.isFinite(src.excerptSec)?"　·　"+timeText(src.offsetSec||0)+"–"+timeText((src.offsetSec||0)+src.excerptSec)+" 秒":"";
+ $("music-info").textContent=whereFrom+excerpt+"　·　支持 PCM16 WAV；MP3、M4A、OGG、FLAC 取决于浏览器解码能力。";
+ $("music-restore").hidden=!usingImport;
+ for(const id of tracks){
+   $("role-"+id).textContent=titleOf(id);$("opening-role-"+id).textContent=titleOf(id)+"（%）";
+   $("apply-"+id).setAttribute("aria-label","改变"+titleOf(id));$("target-"+id).setAttribute("aria-label",titleOf(id)+"目标强度");
+   const unused=src.type==="fixed-recording"&&id!=="theme";
+   $("role-"+id).closest(".track-target").hidden=unused;$("opening-role-"+id).closest("label").hidden=unused;
+ }
+ $("timeline").setAttribute("aria-label",src.type==="fixed-recording"?"原声增益随游戏事件变化，点击可定位":"四条配乐分轨的强度随游戏事件变化，点击可定位");
+}
+function clearSelection(){
+ selectionId++;chosenClip=null;pendingFile=false;taps=[];
+ const audio=$("bgm-preview");audio.pause();audio.removeAttribute("src");audio.load();
+ if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}
+ $("bgm-file").value="";$("bgm-panel").hidden=true;$("bgm-apply").disabled=true;
+}
+function numeric(id){
+ const input=$(id),v=input.value.trim();
+ if(!v||!Number.isFinite(Number(v)))throw Error("请填写有效的数字。");
+ return Number(v);
+}
+function settingsFromForm(){
+ const offset=numeric("bgm-offset"),fixed=$("bgm-mode").value==="fixed";
+ if(offset<0)throw Error("片段起点应为非负秒数。");
+ if(fixed){
+   const seconds=numeric("bgm-seconds");
+   if(seconds<.05||seconds>32||offset+seconds>chosenClip.duration+.000001)throw Error("请选择录音范围内 0.05–32 秒的片段。");
+   return {offset,seconds};
+ }
+ return {offset,bpm:numeric("bgm-bpm"),meter:numeric("bgm-meter"),bars:numeric("bgm-bars")};
+}
+function describeSelection(resetLength=false){
+ const fixed=$("bgm-mode").value==="fixed";
+ document.querySelectorAll("[data-for-mode]").forEach(n=>{n.hidden=(n.dataset.forMode==="fixed")!==fixed});
+ $("tap-bpm").hidden=fixed;$("offset-label").textContent=fixed?"片段起点（秒）":"小节起点（秒）";
+ $("bgm-help").textContent=fixed?(data.clock==="seconds"?"原曲按正常速度循环，已有鼓、人声和旋律一起保留。音乐跟随游戏事件调音量，全程按秒计算。":"原曲原声保留，附加声部静音。原关卡的拍点规则继续使用；可在规则中改变原曲轨的音量。"):"低鼓脉冲、切分打击和回声叠在原录音上。填写原曲速度，选一段恒速的完整小节；原有验收条件可在换曲后复测。";
+ $("bgm-apply").disabled=true;
+ if(!chosenClip)return;
+ try{
+   const offset=numeric("bgm-offset");
+   if(fixed){
+     if(resetLength)$("bgm-seconds").value=Math.floor(Math.min(32,chosenClip.duration-offset)*1000000)/1000000;
+     const opts=settingsFromForm();
+     $("bgm-span").textContent="取原声 "+timeText(opts.offset)+"–"+timeText(opts.offset+opts.seconds)+" 秒，共 "+timeText(opts.seconds)+" 秒。";
+   }else{
+     const timing={bpm:numeric("bgm-bpm"),meter:numeric("bgm-meter"),offset};
+     const allowed=GameMusicImport.excerptInfo(chosenClip.input,timing);
+     $("bgm-bars").max=allowed.maxBars;
+     if(resetLength)$("bgm-bars").value=Math.min(4,allowed.maxBars);
+     const selected=GameMusicImport.excerptInfo(chosenClip.input,settingsFromForm());
+     $("bgm-span").textContent="取第 "+timeText(selected.offsetSec)+"–"+timeText(selected.offsetSec+selected.excerptSec)+" 秒，可用 "+allowed.maxBars+" 个完整小节。";
+   }
+   $("bgm-apply").disabled=pendingFile||rec;
+ }catch(error){$("bgm-span").textContent=error.message}
+}
+function mediaDuration(url){
+ const media=document.createElement("audio");media.preload="metadata";
+ return new Promise((ok,no)=>{
+   let timer;
+   const finish=(value,error)=>{clearTimeout(timer);media.onloadedmetadata=null;media.onerror=null;media.removeAttribute("src");media.load();error?no(error):ok(value);};
+   media.onloadedmetadata=()=>finish(media.duration);
+   media.onerror=()=>finish(null,Error("此浏览器无法读取这份音频，请改用 16 位 PCM WAV。"));
+   timer=setTimeout(()=>finish(null,Error("读取音频信息超时。可先把目标乐段导出为 WAV。")),8000);
+   media.src=url;
+ });
+}
+async function chooseMusic(file){
+ clearSelection();const token=selectionId;
+ $("bgm-panel").hidden=false;$("bgm-chosen").textContent=file.name;$("bgm-span").textContent="正在读取本地音频…";
+ $("bgm-mode").value=data.clock==="seconds"?"fixed":"accent";
+ $("bgm-bpm").value=data.clock==="seconds"?120:project.bpm;$("bgm-meter").value=data.clock==="seconds"?4:project.meter;
+ $("bgm-static").checked=data.clock==="seconds";$("bgm-offset").value=0;$("bgm-seconds").value="";$("bgm-bars").value="";describeSelection();
+ try{
+   if(file.size>128*1024*1024||!file.size)throw Error("请选择不超过 128 MB 的非空本地音频，长录音可先截取目标乐段。");
+   if(!globalThis.GameMusicImport)throw Error("此工作台缺少音乐导入模块，请从新版本技能重新生成。");
+   previewUrl=URL.createObjectURL(file);$("bgm-preview").src=previewUrl;
+   let input;
+   const content=await file.arrayBuffer();if(token!==selectionId)return;
+   try{input=GameMusicImport.readPCM16(content)}catch{}
+   if(!input){
+     const duration=await mediaDuration(previewUrl);if(token!==selectionId)return;
+     if(!Number.isFinite(duration)||duration<=0||duration>600)throw Error("无法确认录音长度，或超过 10 分钟。请先导出要用的乐段。");
+     try{
+       const decoder=new OfflineAudioContext(2,1,48000);
+       input=await decoder.decodeAudioData(content);
+     }catch{throw Error("此浏览器无法解码该音频，请把它导出为单声道或立体声 PCM16 WAV。")}
+   }
+   if(token!==selectionId)return;
+   if(input.duration>600||input.duration<.05||![1,2].includes(input.numberOfChannels))throw Error("请选择 0.05 秒至 10 分钟的单声道或立体声音频。");
+   chosenClip={input,duration:input.duration,name:file.name};describeSelection(true);
+   musicStatus("文件已读取。确认选段后点「应用这段音乐并试听」。");
+ }catch(error){
+   if(token!==selectionId)return;
+   clearSelection();musicStatus("导入失败，当前音乐仍可使用。"+error.message);
+ }
+}
+function installBank(bank,base,pr,imported){
+ const valid=calculate(pr,take,base);
+ if(rec)throw Error("请先结束本轮游戏事件录制。");
+ stopAt(0);
+ Object.assign(data,bank);Object.assign(titles,bank.roles);
+ decoded=null;pcmTracks=null;baseline=base;project=pr;usingImport=imported;
+ results=valid.runs;paths=valid.curve;history.length=0;
+ refresh();ruleMenu(selectedId);
+}
+function reroute(p,bpm,meter){return {...p,bpm,meter};}
+async function applyMusic(){
+ if(!chosenClip||rec||pendingFile)return;
+ const token=selectionId,clip=chosenClip,fixed=$("bgm-mode").value==="fixed",opts=settingsFromForm(),staticA=$("bgm-static").checked;
+ const prevPlaying=playing;
+ pendingFile=true;$("bgm-apply").disabled=true;$("bgm-preview").pause();musicStatus("正在本地准备所选乐段…");
+ // Resume on the original click so browsers with user-gesture playback policies can play the result.
+ try{
+   if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+   const unlocked=ctx.resume().catch(()=>{});
+   await new Promise(r=>setTimeout(r,20));if(token!==selectionId)return;
+   const bank=(fixed?GameMusicImport.fixed:GameMusicImport.build)(clip.input,{...opts,title:clip.name});
+   const clock=fixed?(openingBank.clock==="seconds"?"seconds":data.clock||"beats"):"beats";
+   const bpm=fixed?(clock==="seconds"?60:project.bpm):bank.bpm;
+   const meter=fixed?(clock==="seconds"?4:project.meter):bank.meter;
+   const base=staticA?{name:"固定 BGM",bpm,meter,initial:{theme:1,bass:0,drums:0,color:0},rules:[]}:reroute(eventfulA,bpm,meter);
+   const pr=reroute(project,bpm,meter);
+   const stems=Object.fromEntries(tracks.map(id=>[id,GameMusicImport.toBase64(bank.stems[id])]));
+   installBank({audioTitle:bank.title,audioSource:bank.source,sourceType:bank.sourceType,stems,
+     roles:bank.roles,masterGain:bank.masterGain,clock},base,pr,true);
+   clearSelection();chooseAndDraw("b");refreshMusicInfo();
+   musicStatus("已换成「"+bank.title+"」。切换 A / B 可在同一时刻对听；可保存含音乐的工作台。");
+   await unlocked;
+   try{await startAt(0)}catch(e){musicStatus("音乐已导入。点「播放遭遇」试听。"+e.message);}
+ }catch(e){
+   if(token===selectionId){musicStatus("导入失败，当前音乐仍可使用。"+e.message);if(prevPlaying&&!playing)await startAt(savedAt);}
+ }finally{pendingFile=false;if(token===selectionId)describeSelection();}
+}
+$("bgm-file").onchange=safe(e=>{const file=e.target.files[0];if(file)return chooseMusic(file)});
+$("bgm-apply").onclick=safe(applyMusic);
+$("bgm-preview").onplay=()=>{if(playing&&!rec)stopAt(where());};
+$("bgm-close").onclick=()=>{clearSelection();musicStatus("");};
+$("bgm-mode").onchange=()=>describeSelection(true);
+for(const id of ["bgm-bpm","bgm-meter","bgm-offset"]){
+ $(id).oninput=()=>describeSelection(true);
+}
+$("bgm-bars").oninput=$("bgm-seconds").oninput=()=>describeSelection(false);
+$("bgm-mark").onclick=()=>{const position=$("bgm-preview").currentTime;
+ $("bgm-offset").value=Number(position.toFixed(4));describeSelection(true);};
+$("tap-bpm").onclick=()=>{
+ const now=performance.now();if(taps.length&&(now-taps.at(-1)>1550||now-taps.at(-1)<200))taps=[];
+ taps.push(now);if(taps.length>9)taps.shift();
+ const delta=taps.slice(1).map((t,i)=>t-taps[i]).sort((a,b)=>a-b);
+ if(delta.length<3){musicStatus("继续随原曲打拍，已记录 "+taps.length+" 拍。");return;}
+ const m=Math.floor(delta.length/2),middle=delta.length%2?delta[m]:(delta[m-1]+delta[m])/2,bpm=Math.round(60000/middle);
+ if(bpm<50||bpm>210){musicStatus("打拍超出本工作台 50–210 BPM 范围，可手填曲速。");return;}
+ $("bgm-bpm").value=bpm;describeSelection(true);musicStatus("按最近 "+taps.length+" 拍估计为 "+bpm+" BPM，可手动修正。");
+};
+$("music-restore").onclick=safe(()=>{
+ clearSelection();installBank(openingBank,openingA,reroute(project,openingA.bpm,openingA.meter),false);
+ musicStatus("已恢复打开此页时的音乐。当前修改过的 B 规则和游戏事件仍在。");
+});
+$("export-studio").onclick=safe(()=>{
+ if(rec)throw Error("请先结束录制，再保存工作台。");
+ const shell=portableShell.cloneNode(true);
+ const snapshot={...data,clock:data.clock||"beats",baseline,project,take,eventfulBaseline:eventfulA};
+ shell.querySelector("#data").textContent=JSON.stringify(snapshot).replace(/[<>&\u2028\u2029]/g,
+   c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+ const title=String(data.audioTitle||data.title||"配乐").replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-").slice(0,75);
+ download(new Blob(["<!doctype html>\n"+shell.outerHTML],{type:"text/html;charset=utf-8"}),title+"-工作台.html");
+ musicStatus("已保存含音乐、A/B 规则和事件的独立工作台，可直接离线打开。");
+});
+try{
+ validate(baseline,take);update(project,take);const first=project.rules.find(r=>r.after>0&&r.layers.drums>0);ruleMenu(first?.id);
+ $("event-at").value=0;
+ new ResizeObserver(()=>{renderChart();showMoment()}).observe(lane);
+ requestAnimationFrame(animate);
+}catch(e){signal(e);}
+})();
+</script>
+</body></html>

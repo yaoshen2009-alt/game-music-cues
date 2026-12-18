@@ -1,0 +1,24 @@
+{
+  "title": "灯火过桥",
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "bars": 4,
+  "root": 2,
+  "mode": "minor",
+  "notes": [
+    {"beat":0, "duration":0.75, "pitch":62, "velocity":0.82},
+    {"beat":1, "duration":0.5, "pitch":65, "velocity":0.69},
+    {"beat":1.5, "duration":1, "pitch":67, "velocity":0.87},
+    {"beat":3, "duration":0.75, "pitch":69, "velocity":0.83},
+    {"beat":4, "duration":1.5, "pitch":72, "velocity":0.92},
+    {"beat":5.75, "duration":0.5, "pitch":69, "velocity":0.72},
+    {"beat":6.5, "duration":1, "pitch":67, "velocity":0.78},
+    {"beat":8, "duration":0.75, "pitch":62, "velocity":0.78},
+    {"beat":9, "duration":0.5, "pitch":65, "velocity":0.72},
+    {"beat":9.5, "duration":1, "pitch":67, "velocity":0.84},
+    {"beat":11, "duration":0.75, "pitch":74, "velocity":0.90},
+    {"beat":12, "duration":1, "pitch":72, "velocity":0.85},
+    {"beat":13.25, "duration":0.5, "pitch":69, "velocity":0.74},
+    {"beat":14, "duration":1.5, "pitch":62, "velocity":0.83}
+  ]
+}

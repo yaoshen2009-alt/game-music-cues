@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>随行配乐 · 场景演奏台</title>
+<style>
+:root{--ground:#121510;--surface:#1b1e17;--line:#393d32;--pale:#f0f0df;--muted:#bbc0ac;--accent:#f3ce80;--mint:#b6dec5;--rust:#f39878;--blue:#a9b7ed;--mono:Consolas,"Liberation Mono",monospace;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--pale);font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}main{width:min(1036px,100%);margin:auto;padding:0 clamp(18px,4vw,46px) 40px}header,.row,.transport,.under,.choice,.tool,.hero,.actions{display:flex;align-items:center;gap:12px}header{padding:18px 0;border-bottom:1px solid var(--line);justify-content:space-between;font-size:13px;color:var(--muted)}.brand{display:flex;align-items:center;gap:11px;color:var(--pale);font-weight:700;letter-spacing:.06em}.logo{width:29px;height:22px;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 5px);clip-path:polygon(0 40%,17% 30%,33% 0,50% 26%,67% 13%,84% 39%,100% 48%,100% 68%,84% 75%,67% 100%,50% 72%,33% 85%,17% 66%,0 65%)}.hero{justify-content:space-between;align-items:flex-end;padding:22px 0 15px}.hero h1{font-size:clamp(28px,4.7vw,48px);line-height:1.12;letter-spacing:-.05em;margin:0;overflow-wrap:anywhere}.meta,.time,.count,.mini,kbd,output{font-family:var(--mono);font-variant-numeric:tabular-nums}.meta{color:var(--muted);margin-top:9px;font-size:13px}.meter{min-width:92px;text-align:right}.time{font-size:clamp(23px,4vw,35px);line-height:1.1;color:var(--accent)}.count{font-size:12px;color:var(--muted);margin-top:6px}button,input,select{font:inherit}button,select,.file{background:#262a21;color:var(--pale);border:1px solid #4e5444;border-radius:7px;padding:8px 12px;font-size:13px;cursor:pointer}button:hover:enabled,.file:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,.file:focus-within{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.48;cursor:default}h2{margin:0;font-size:17px;font-weight:650}.transport{justify-content:space-between;flex-wrap:wrap;background:#23271e;border:1px solid var(--line);border-radius:10px 10px 0 0;padding:10px 13px}.play{background:var(--accent);color:#26200e;border-color:var(--accent);font-weight:700;min-width:88px}.status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.transport .row{gap:9px}.music{position:relative;overflow:hidden;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:#181b15}.music canvas{width:100%;height:116px;display:block}.choice{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 19px}.scene{--s:var(--accent);position:relative;isolation:isolate;overflow:hidden;min-width:0;text-align:left;display:flex;justify-content:space-between;align-items:center;height:62px;padding:9px 13px;border:1px solid var(--line);background:var(--surface);color:var(--pale);font-size:17px;font-weight:650;transition:border-color .16s}.scene::before{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--s);transform-origin:left;transform:scaleX(var(--mix,0));transition:transform .08s;z-index:-1}.scene[data-id=stealth]{--s:var(--mint)}.scene[data-id=chase]{--s:var(--rust)}.scene[data-id=victory]{--s:var(--blue)}.scene[aria-pressed=true],.scene[data-wait=true]{border-color:var(--s)}.scene[data-wait=true]{border-style:dashed}.scene[aria-pressed=true]{color:var(--s)}kbd{font-size:11px;color:var(--muted);opacity:.8;font-weight:400}.rail{display:grid;grid-template-columns:1.35fr .85fr;gap:13px}.panel{min-width:0;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--surface)}.panel h2{margin-bottom:13px}.tool{justify-content:space-between;border-top:1px solid var(--line);gap:10px;min-height:42px}.tool:first-of-type{border-top:0}.tool label,.tool-name{flex:1 0 auto;color:var(--muted);font-size:13px}.tool input{accent-color:var(--accent);width:min(30vw,120px)}output{color:var(--pale);font-size:12px;min-width:41px;text-align:right}select{padding:4px 8px}.actions{flex-wrap:wrap;gap:7px}.actions button{flex:1;text-align:center;white-space:nowrap}.cue-state{min-height:19px;margin:10px 0 0;font-size:12px;color:var(--muted)}.under{margin-top:19px;border-top:1px solid var(--line);padding-top:15px;flex-wrap:wrap;justify-content:space-between}.under .row{flex-wrap:wrap;gap:7px}.under .row button,.file{font-size:12px}.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.hint{color:var(--muted);font-size:12px;margin:8px 0 0}#error{color:#ffd8ca;background:#402823;padding:8px 12px;border-radius:6px;overflow-wrap:anywhere}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:650px){.rail{grid-template-columns:1fr}.hero{padding:17px 0 12px}.choice{gap:5px}.scene{font-size:15px;height:52px;padding:8px;justify-content:center}.scene kbd{display:none}.transport{gap:6px}.transport .status{font-size:12px}.music canvas{height:104px}.under{align-items:flex-start}.tool input{width:33vw}.meter{min-width:74px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header><div class="brand"><span class="logo" aria-hidden="true"></span>随行配乐</div><span>场景演奏台</span></header>
+<div class="hero"><div><h1 id="title"></h1><div id="meta" class="meta"></div></div><div class="meter"><div class="time" id="time">00:00</div><div id="count" class="count"></div></div></div>
+<div class="transport"><div class="row"><button id="play" class="play" type="button">▶ 播放</button><span id="current" class="status" aria-live="polite"></span></div><span class="status" id="schedule"></span></div>
+<div class="music"><canvas id="notation" role="img" aria-label="旋律钢琴卷帘，亮线表示当前播放位置"></canvas></div>
+<div class="choice" id="scenes" role="group" aria-label="演奏场景"></div>
+<div class="rail">
+<section class="panel" aria-labelledby="mix"><h2 id="mix">转场与编配</h2>
+<div class="tool"><label for="grid">切换位置</label><select id="grid"><option value="beat">下一拍</option><option value="bar">下一小节</option></select></div>
+<div class="tool"><label for="fade">交叠淡变</label><input id="fade" type="range" min="0" max="4" step="0.25" value="1"><output for="fade" id="fade-out">1 拍</output></div>
+<div class="tool"><label for="level">场景编配强度</label><input id="level" type="range" min="0" max="100" value="100"><output for="level" id="level-out">100%</output></div>
+<p class="hint" id="blend-note">0% 听原旋律，100% 听完整场景编配。</p>
+</section>
+<section class="panel" aria-labelledby="cues"><h2 id="cues">游戏事件</h2><div class="actions"><button id="discover" disabled>发现线索</button><button id="win" disabled>胜利提示</button></div><p id="cue-status" class="cue-state" aria-live="polite">开始播放后可触发同主题乐句。</p></section>
+</div>
+<div class="under"><h2>本地交付</h2><div class="row"><button id="blend">当前强度 WAV</button><button id="wav">原旋律 WAV</button><button id="midi" disabled>场景 MIDI</button><button id="save">保存调音参数</button><label class="file">载入参数<input id="load" type="file" accept=".json,application/json"></label></div></div>
+<p class="hint">当前强度 WAV 保存所选场景按此强度演奏的一轮循环。转场和提示音由游戏事件实时触发。</p>
+<p id="error" role="alert" hidden></p>
+</main>
+<script type="application/json" id="score">__REMIX_DATA__</script>
+<script>__REMIX_PLAYER__</script>
+<script>
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const score = JSON.parse(el("score").textContent);
+  const player = new GameMusicPlayer(score,score.settings);
+  const labels = {original:"原旋律",stealth:"潜行",chase:"追逐",victory:"凯旋"};
+  const cueNames = {discover:"发现线索",win:"胜利提示"};
+  const colors = ["#f3ce80","#b6dec5","#f39878","#a9b7ed"];
+  const ids = Object.keys(labels), buttons = {}, total = score.bars * score.beatsPerBar;
+  const keys = ["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+  const mixed = score.sourceType === "mix", midiFiles = score.midi || {};
+  if(mixed){
+    labels.original="原声";el("midi").hidden=true;el("wav").textContent="原声 WAV";
+    el("blend-note").textContent="0% 听原声，100% 听完整场景处理。";
+    el("notation").setAttribute("aria-label","原曲实际波形，亮线表示当前播放位置");
+  }
+  let selected = "original", loading = false, lastStatus = "", lastNotice = "", lastFrame = 0;
+  el("title").textContent = score.title;
+  document.title = score.title + " · 随行配乐";
+  el("meta").textContent = score.bpm + " BPM  /  " + score.beatsPerBar + " 拍一小节  /  " + score.bars + " 小节  /  " + (mixed?"原曲音频":keys[score.root] + (score.mode === "minor" ? " 小调" : " 大调"));
+  function message(err) { el("error").hidden = !err; el("error").textContent = err?.message || String(err || ""); }
+  function updateSelection(id) {
+    selected = id;
+    el("wav").textContent = (id==="original" ? labels[id] : labels[id]+"全强度") + " WAV";
+    el("midi").disabled = !midiFiles[id];
+    el("midi").textContent = (midiFiles[id] ? labels[id] : "场景") + " MIDI";
+  }
+  async function play(id) {
+    if (loading) return;
+    if (player.snapshot().playing) { updateSelection(id); player.setScene(id); paint(); return; }
+    loading = true; updateSelection(id); message(null); lastNotice = "";
+    el("play").disabled = true; paint();
+    try { await player.start(id); }
+    catch (e) { message(e); player.stop(); }
+    finally { loading = false; el("play").disabled = false; paint(); }
+  }
+  function toggle() {
+    if (player.snapshot().playing) { player.stop(); lastNotice = ""; paint(); }
+    else play(selected);
+  }
+  ids.forEach((id, index) => {
+    const button = document.createElement("button"), shortcut = document.createElement("kbd");
+    button.type="button"; button.className="scene"; button.dataset.id=id;
+    button.textContent=labels[id]; shortcut.textContent=String(index+1); shortcut.setAttribute("aria-hidden","true");
+    button.append(shortcut); button.addEventListener("click",()=>play(id)); buttons[id]=button;el("scenes").append(button);
+  });
+  function syncControls() {
+    const cfg=player.getSettings();
+    el("grid").value=cfg.grid;el("fade").value=cfg.fadeBeats;el("level").value=cfg.intensity*100;
+    el("fade-out").textContent=cfg.fadeBeats+" 拍";el("level-out").textContent=Math.round(cfg.intensity*100)+"%";
+  }
+  function changeControl(field,value){player.configure({[field]:value});syncControls();paint();}
+  syncControls();
+  el("grid").addEventListener("change",e=>changeControl("grid",e.target.value));
+  el("fade").addEventListener("input",e=>changeControl("fadeBeats",Number(e.target.value)));
+  el("level").addEventListener("input",e=>changeControl("intensity",Number(e.target.value)/100));
+  el("play").addEventListener("click",toggle);
+  for(const cue of Object.keys(cueNames)) el(cue).addEventListener("click",()=>{ if(player.trigger(cue)) {lastNotice="";paint();} });
+  function download(blob, name) {
+    const a=document.createElement("a"), href=URL.createObjectURL(blob);
+    a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),2000);
+  }
+  function bytesOf(data) {
+    const raw=atob(data), bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+    return bytes;
+  }
+  function binary(data, mime, name) {
+    download(new Blob([bytesOf(data)],{type:mime}),name);
+  }
+  const fileStem=String(score.title).replace(/[^\p{L}\p{N}_-]+/gu,"-").slice(0,40)||"theme";
+  el("wav").onclick=()=>binary(score.tracks[selected],"audio/wav",fileStem+"-"+selected+".wav");
+  el("blend").onclick=()=>{
+    try {
+      const {intensity}=player.getSettings();
+      const name=fileStem+"-"+selected+"-"+Number((intensity*100).toFixed(3))+"pct.wav";
+      if(selected==="original"||intensity===0)binary(score.tracks.original,"audio/wav",name);
+      else if(intensity===1)binary(score.tracks[selected],"audio/wav",name);
+      else {
+        const dry=pcm16(score.tracks.original), wet=pcm16(score.tracks[selected]);
+        if(dry.channels!==wet.channels||dry.rate!==wet.rate||dry.length!==wet.length)throw Error("两条音轨的格式或时长不匹配。");
+        const originalGain=1-intensity;
+        for(let offset=0;offset<dry.length;offset+=2){
+          const a=dry.view.getInt16(dry.start+offset,true), b=wet.view.getInt16(wet.start+offset,true);
+          dry.view.setInt16(dry.start+offset,Math.round(a*originalGain+b*intensity),true);
+        }
+        download(new Blob([dry.bytes],{type:"audio/wav"}),name);
+      }
+      message(null);
+    }catch(error){message(error)}
+  };
+  el("midi").onclick=()=>{if(midiFiles[selected])binary(midiFiles[selected],"audio/midi",fileStem+"-"+selected+".mid")};
+  el("save").onclick=()=>download(new Blob([JSON.stringify(player.getSettings(),null,2)],{type:"application/json"}),"music-settings.json");
+  el("load").onchange=async(event)=>{
+    try {
+      const file=event.target.files[0];if(!file)return;
+      const values=JSON.parse(await file.text());
+      if(!values||!["beat","bar"].includes(values.grid)||!Number.isFinite(values.intensity)||!Number.isFinite(values.fadeBeats))throw Error("请选择本试听台保存的调音参数。");
+      player.configure(values);
+      syncControls();message(null);paint();
+    }catch(e){message(e)}finally{event.target.value=""}
+  };
+  function pcm16(base64){
+    const bytes=bytesOf(base64),view=new DataView(bytes.buffer);
+    let channels=0,rate=0;
+    for(let pos=12;pos+8<=bytes.length;){
+      const name=String.fromCharCode(...bytes.subarray(pos,pos+4)),length=view.getUint32(pos+4,true),start=pos+8;
+      if(start+length>bytes.length)break;
+      if(name==="fmt "&&length>=16){
+        if(view.getUint16(start,true)!==1||view.getUint16(start+14,true)!==16)break;
+        channels=view.getUint16(start+2,true);rate=view.getUint32(start+4,true);
+      }
+      if(name==="data"&&channels>0&&rate>0&&length%(2*channels)===0)return {bytes,view,start,length,channels,rate};
+      pos=start+length+(length%2);
+    }
+    throw Error("音轨需要有效的 16 位 PCM WAV。");
+  }
+  // Use the same PCM frames as the export, even before the first audio gesture.
+  function overview(base64) {
+    const {view,start,length,channels}=pcm16(base64),peaks=new Float32Array(460);
+    const frames=length/(2*channels);
+    for(let i=0;i<frames;i++){
+      let a=0;for(let ch=0;ch<channels;ch++) a=Math.max(a,Math.abs(view.getInt16(start+2*(i*channels+ch),true))/32768);
+      const bin=Math.min(peaks.length-1,Math.floor(i*peaks.length/frames));peaks[bin]=Math.max(peaks[bin],a);
+    }
+    return peaks;
+  }
+  const peaks=mixed?overview(score.tracks.original):null;
+  function roll(s) {
+    const c=el("notation"),g=c.getContext("2d"); const W=c.clientWidth,H=c.clientHeight,p=Math.min(2,window.devicePixelRatio||1);
+    if(!W||!H)return;
+    if(c.width!==Math.round(W*p)||c.height!==Math.round(H*p)){c.width=Math.round(W*p);c.height=Math.round(H*p)}
+    g.setTransform(p,0,0,p,0,0);g.clearRect(0,0,W,H);
+    const left=12,right=W-12,top=22,bottom=H-10,x=b=>left+(right-left)*b/total;
+    g.font="10px Consolas, monospace";g.textBaseline="top";
+    for(let i=0;i<=total;i++){
+      const bar=i%score.beatsPerBar===0;g.strokeStyle=bar?"#4b5040":"#2b3027";g.beginPath();g.moveTo(x(i),bar?2:top-2);g.lineTo(x(i),bottom);g.stroke();
+      if(bar&&i<total&&(!((right-left)/score.bars<32)||i%(2*score.beatsPerBar)===0)){g.fillStyle="#afb69f";g.fillText(String(i/score.beatsPerBar+1).padStart(2,"0"),x(i)+4,4)}
+    }
+    const cursor=s.beat%total,col=colors[ids.indexOf(s.playing?s.scene:selected)];
+    if(peaks){
+      const peak=Math.max(.001,...peaks),mid=(bottom+top)/2, dx=(right-left)/peaks.length;
+      for(let i=0;i<peaks.length;i++){
+        const amplitude=peaks[i]/peak*(bottom-top)*.44;
+        g.fillStyle=s.playing&&i<peaks.length*cursor/total?col:"#747a69";
+        g.fillRect(left+i*dx,mid-amplitude,Math.max(1,dx-.4),Math.max(1,amplitude*2));
+      }
+    }else{
+      const pitches=score.notes.map(n=>n.pitch),lo=Math.min(...pitches)-1,hi=Math.max(...pitches)+1,row=(bottom-top)/Math.max(1,hi-lo+1);
+      for(const n of score.notes){
+        const on=s.playing&&cursor>=n.beat&&cursor<n.beat+n.duration;
+        g.fillStyle=on?"#fff8de":col;g.globalAlpha=on?1:.8;
+        g.fillRect(x(n.beat),top+(hi-n.pitch)*row,Math.max(1,x(n.beat+n.duration)-x(n.beat)-1),Math.max(2,Math.min(6,row*.87)));
+      }
+    }
+    g.globalAlpha=1;
+    if(s.playing){g.fillStyle="#fff8de";g.fillRect(x(cursor),top-7,1.5,bottom-top+8)}
+  }
+  function paint() {
+    const s=player.snapshot(), active=s.playing?s.scene:selected;
+    for(const [i,id] of ids.entries()){
+      buttons[id].setAttribute("aria-pressed",String(id===active));
+      buttons[id].dataset.wait=String(s.pending===id);buttons[id].disabled=loading;
+      buttons[id].style.setProperty("--mix",String(s.playing?s.weights[i]:Number(id===selected)));
+    }
+    const seconds=Math.floor(s.time);el("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+    const beat=Math.floor(s.beat%total);el("count").textContent="小节 "+(Math.floor(beat/score.beatsPerBar)+1)+" / "+score.bars+"　拍 "+(beat%score.beatsPerBar+1);
+    const status=loading?"准备音频…":s.playing?"正在演奏 · "+labels[active]:"待播放 · "+labels[active];
+    if(status!==lastStatus){el("current").textContent=status;lastStatus=status}
+    el("play").textContent=s.playing?"■ 停止":"▶ 播放";
+    el("schedule").textContent=s.pending?labels[s.pending]+" 将于 "+s.nextAt.toFixed(2)+" 秒进入":s.playing?"可随时切换场景试听":"先听"+labels.original+"，再点场景对照。";
+    for(const cue of Object.keys(cueNames))el(cue).disabled=!s.playing;
+    let notice=s.playing?"下一拍叠加提示音，背景音乐继续。":mixed?"开始播放后可叠加节奏提示音。":"开始播放后可触发同主题乐句。";
+    if(s.stinger)notice=cueNames[s.stinger.id]+(s.stinger.audible?" · 演奏中":" · 等待下一拍");
+    if(notice!==lastNotice){el("cue-status").textContent=notice;lastNotice=notice}
+    roll(s);
+  }
+  window.addEventListener("resize",paint);document.addEventListener("keydown",e=>{
+    if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+    if(/^[1-4]$/.test(e.key)) play(ids[Number(e.key)-1]);
+    if(e.code==="Space"){e.preventDefault();toggle()}
+  });
+  function frame(t){if(player.snapshot().playing&&t-lastFrame>60){paint();lastFrame=t}requestAnimationFrame(frame)}
+  window.addEventListener("pagehide",()=>player.stop());paint();requestAnimationFrame(frame);
+})();
+</script>
+</html>

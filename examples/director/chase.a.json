@@ -1,0 +1,66 @@
+{
+  "name": "雾港追逐 · 原方案",
+  "bpm": 120,
+  "meter": 4,
+  "initial": {
+    "theme": 0.66,
+    "bass": 0.12,
+    "drums": 0,
+    "color": 0.12
+  },
+  "rules": [
+    {
+      "id": "low",
+      "label": "暴露先听到低音",
+      "event": "spotted",
+      "after": 0,
+      "grid": "immediate",
+      "fade": 0.3,
+      "layers": {
+        "bass": 0.82
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "chase",
+      "label": "发现即进鼓",
+      "event": "spotted",
+      "after": 0,
+      "grid": "immediate",
+      "fade": 0.3,
+      "layers": {
+        "drums": 0.94,
+        "color": 0.52
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "hide",
+      "label": "藏好后退回巡逻",
+      "event": "hidden",
+      "after": 0,
+      "grid": "beat",
+      "fade": 0.5,
+      "layers": {
+        "bass": 0.12,
+        "drums": 0,
+        "color": 0.12
+      },
+      "cancelOn": []
+    },
+    {
+      "id": "escape",
+      "label": "脱险后收回鼓和低音",
+      "event": "escaped",
+      "after": 0,
+      "grid": "beat",
+      "fade": 1,
+      "layers": {
+        "bass": 0.12,
+        "drums": 0,
+        "color": 0.22
+      },
+      "cancelOn": []
+    }
+  ]
+}

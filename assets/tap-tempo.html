@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>随行配乐 · 确认节拍</title>
+<style>
+:root{color-scheme:dark;--ground:#121510;--surface:#1c201a;--line:#3a4034;--ink:#f0f1df;--muted:#bcc4ae;--accent:#f3ce80;--mint:#b6dec5}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:840px;margin:auto;padding:24px clamp(18px,4vw,40px) 45px}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;color:var(--muted);font-size:14px}
+.brand{color:var(--accent);font-weight:700}h1{margin:24px 0 8px;font-size:clamp(28px,5vw,43px);line-height:1.18;overflow-wrap:anywhere}h2{margin:0 0 12px;font-size:19px}p{margin:8px 0 12px}.muted{color:var(--muted);font-size:14px}
+audio{width:100%;margin:10px 0 16px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}.panel{padding:19px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.group{margin:12px 0}
+button,input,select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:#262b23;padding:7px 10px}button{cursor:pointer}button:hover{border-color:var(--mint)}button:disabled{opacity:.47;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,audio:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input{width:105px;font-family:Consolas,monospace;font-variant-numeric:tabular-nums}label{display:inline-flex;align-items:center;gap:9px}#tap{min-height:72px;width:100%;font-weight:bold;background:#393425;border-color:#726441;color:var(--accent);font-size:23px}#tap.pulse{background:var(--accent);color:#16170e}
+#candidates:empty,#candidate-block[hidden]{display:none}.meter{margin-top:13px}#tap-status{min-height:43px}.export{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.primary{background:var(--mint);border-color:var(--mint);color:#131c13;font-weight:700}#clock{font:16px Consolas,monospace;color:var(--mint)}#error{color:#ffaf9c}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:15px}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">随行配乐</span><span>确认节拍</span></header>
+<h1 id="title">确认音乐节拍</h1>
+<p class="muted">播放原曲，跟着均匀的拍子点按。听到一小节的第一拍时，可以把播放位置标为起点。</p>
+<audio id="audio" controls preload="metadata" aria-label="原曲试听"></audio>
+<div class="grid">
+<section class="panel" aria-labelledby="tempo-title">
+<h2 id="tempo-title">速度</h2>
+<button id="tap" type="button">随音乐打拍 · 空格</button>
+<p class="muted" id="tap-status" aria-live="polite">连续打至少 4 拍，也可以直接输入已知速度。</p>
+<div class="row group"><label for="bpm">每分钟拍数 <input id="bpm" inputmode="decimal" type="number" min="50" max="210" step="any" placeholder="50–210"></label><button id="reset-taps" type="button">重新打拍</button></div>
+<div id="candidate-block" class="group" hidden><p class="muted">自动分析候选</p><div id="candidates" class="row"></div></div>
+</section>
+<section class="panel" aria-labelledby="bar-title">
+<h2 id="bar-title">小节起点</h2>
+<div class="row"><label for="meter">拍号 <select id="meter"><option value="4">4/4</option><option value="3">3/4</option></select></label><output id="clock">0.000 秒</output></div>
+<div class="row group"><button id="mark" type="button" disabled>标记当前播放位置</button></div>
+<div class="row group"><label for="offset">起点秒数 <input id="offset" type="number" min="0" step="any" value="0"></label><button id="reset-offset" type="button">归零</button></div>
+<p class="muted">这是要截取的第一个小节的强拍。开头有弱起或空白时，可以拖动进度条试听后再标记。</p>
+</section>
+</div>
+<div class="export"><p class="muted" id="summary" aria-live="polite">填写速度后即可导出。</p><button class="primary" id="save" type="button" disabled>保存 timing.json</button></div>
+<p id="error" role="alert" hidden></p>
+</main>
+<script id="source" type="application/json">__TEMPO_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("source").textContent);
+const byId = id => document.getElementById(id);
+const audio = byId("audio"), bpm = byId("bpm"), meter = byId("meter"), offset = byId("offset");
+const tapButton = byId("tap"), tapStatus = byId("tap-status"), summary = byId("summary"), save = byId("save");
+let taps = [], source = "none", flash;
+byId("title").textContent = data.title || "确认音乐节拍";
+meter.value = data.meter === 3 ? "3" : "4";
+function validTempo(value) { return Number.isFinite(value) && value >= 50 && value <= 210; }
+function timing() {
+  const n = bpm.valueAsNumber, start = offset.valueAsNumber;
+  if (!validTempo(n) || !Number.isFinite(start) || start < 0 || ![3, 4].includes(Number(meter.value))) return null;
+  if (Number.isFinite(audio.duration) && start >= audio.duration) return null;
+  return {bpm:n, meter:Number(meter.value), offset:start};
+}
+function refresh() {
+  const value = timing();
+  save.disabled = !value;
+  summary.textContent = value ? value.bpm + " BPM · " + value.meter + "/4 拍 · 从 " + value.offset + " 秒开始" :
+    !validTempo(bpm.valueAsNumber) ? "请输入 50 至 210 之间的速度。" : "请输入原曲范围内的有效起点。";
+}
+function resetTaps() {
+  taps = [];
+  if (source === "tap") { bpm.value = ""; source = "none"; }
+  tapStatus.textContent = "连续打至少 4 拍，也可以直接输入已知速度。";
+  refresh();
+}
+function median(numbers) {
+  const values = [...numbers].sort((a,b) => a-b), middle = Math.floor(values.length / 2);
+  return values.length % 2 ? values[middle] : (values[middle-1] + values[middle]) / 2;
+}
+function tap(now) {
+  const gap = now - taps.at(-1);
+  if (taps.length && gap < 160) return;
+  if (gap > 1900) resetTaps();
+  taps.push(now);
+  if (taps.length > 9) taps.shift();
+  clearTimeout(flash);
+  tapButton.classList.add("pulse");
+  flash = setTimeout(() => tapButton.classList.remove("pulse"), 105);
+  if (taps.length < 4) {
+    tapStatus.textContent = "已打 " + taps.length + " 拍，继续点按。";
+    return;
+  }
+  const gaps = taps.slice(1).map((value,i) => value-taps[i]);
+  const center = median(gaps);
+  const stable = gaps.filter(ms => Math.abs(ms-center) <= center*.15);
+  const estimate = Math.round(600000 / median(stable)) / 10;
+  if (stable.length < 3 || stable.length < gaps.length*.65 || !validTempo(estimate)) {
+    if (source === "tap") { bpm.value = ""; source = "none"; }
+    tapStatus.textContent = "节奏还不稳定，请继续按均匀的拍子点按。";
+    refresh();
+    return;
+  }
+  source = "tap"; bpm.value = String(estimate);
+  tapStatus.textContent = "最近 " + stable.length + " 个稳定拍间隔，估计 " + estimate + " BPM。";
+  refresh();
+}
+tapButton.addEventListener("click", () => tap(performance.now()));
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  // Other form inputs, buttons and the native audio transport own their Space key.
+  const element = event.target;
+  if (element !== tapButton && element.closest("input,select,textarea,button,a,audio,[contenteditable=true]")) return;
+  event.preventDefault();
+  if (!event.repeat) tap(performance.now());
+});
+byId("reset-taps").onclick = resetTaps;
+bpm.oninput = () => {source = "manual"; taps = []; refresh();};
+meter.onchange = refresh;
+offset.oninput = refresh;
+for (const {bpm:speed} of (data.candidates || [])) {
+  if (!validTempo(speed)) continue;
+  const button = document.createElement("button");
+  button.type = "button"; button.textContent = speed + " BPM";
+  button.onclick = () => {
+    source = "candidate"; taps = []; bpm.value = speed;
+    tapStatus.textContent = "已选择候选 " + speed + " BPM，也可以继续打拍核对。";
+    refresh();
+  };
+  byId("candidate-block").hidden = false;
+  byId("candidates").appendChild(button);
+}
+function position() { byId("clock").textContent = audio.currentTime.toFixed(3)+" 秒"; }
+audio.addEventListener("timeupdate", position);
+audio.addEventListener("loadedmetadata", () => {byId("mark").disabled = false; refresh();});
+audio.addEventListener("error", () => {
+  const error = byId("error"); error.textContent = "浏览器未能播放本段原声。仍可根据已知拍号与速度手动填写。"; error.hidden = false;
+  byId("mark").disabled = true;
+});
+audio.src = "data:audio/wav;base64," + data.audio;
+byId("mark").onclick = () => {
+  offset.value = String(Math.round(audio.currentTime*1000)/1000); refresh();
+};
+byId("reset-offset").onclick = () => {offset.value = "0"; refresh();};
+save.onclick = () => {
+  const value = timing();
+  if (!value) {refresh(); return;}
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)+"\n"], {type:"application/json;charset=utf-8"}));
+  const link = document.createElement("a"); link.download = "timing.json"; link.href = url; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+  summary.textContent = "已导出 timing.json，可交给随行配乐继续编配。";
+};
+refresh();
+</script>
+</body>
+</html>

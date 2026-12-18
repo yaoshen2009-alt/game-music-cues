@@ -1,0 +1,28 @@
+{
+  "title": "零点发车",
+  "bpm": 144, "beatsPerBar": 4, "bars": 4, "root": 9, "mode": "major", "palette": "race",
+  "notes": [
+    {"beat": 0, "duration": 0.42, "pitch": 69, "velocity": 0.93},
+    {"beat": 0.5, "duration": 0.22, "pitch": 73, "velocity": 0.61},
+    {"beat": 0.75, "duration": 0.67, "pitch": 76, "velocity": 0.87},
+    {"beat": 1.75, "duration": 0.68, "pitch": 78, "velocity": 0.95},
+    {"beat": 2.5, "duration": 0.38, "pitch": 76, "velocity": 0.75},
+    {"beat": 3, "duration": 0.7, "pitch": 73, "velocity": 0.82},
+    {"beat": 4, "duration": 0.42, "pitch": 71, "velocity": 0.93},
+    {"beat": 4.5, "duration": 0.22, "pitch": 74, "velocity": 0.67},
+    {"beat": 4.75, "duration": 0.70, "pitch": 78, "velocity": 0.89},
+    {"beat": 5.75, "duration": 1.18, "pitch": 81, "velocity": 0.94},
+    {"beat": 7, "duration": 0.42, "pitch": 78, "velocity": 0.77},
+    {"beat": 7.5, "duration": 0.39, "pitch": 76, "velocity": 0.73},
+    {"beat": 8, "duration": 0.42, "pitch": 73, "velocity": 0.91},
+    {"beat": 8.5, "duration": 0.22, "pitch": 76, "velocity": 0.61},
+    {"beat": 8.75, "duration": 0.70, "pitch": 80, "velocity": 0.87},
+    {"beat": 9.75, "duration": 0.70, "pitch": 83, "velocity": 0.95},
+    {"beat": 10.5, "duration": 0.39, "pitch": 81, "velocity": 0.75},
+    {"beat": 11, "duration": 0.73, "pitch": 80, "velocity": 0.80},
+    {"beat": 12, "duration": 0.42, "pitch": 81, "velocity": 0.92},
+    {"beat": 12.75, "duration": 0.66, "pitch": 76, "velocity": 0.82},
+    {"beat": 13.5, "duration": 0.38, "pitch": 73, "velocity": 0.71},
+    {"beat": 14, "duration": 1.56, "pitch": 69, "velocity": 0.89}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "灯火过桥",
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "bars": 4,
+  "root": 2,
+  "mode": "minor",
+  "melodyWav": "hum.wav"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "雾港追逐试玩记录",
+  "duration": 13,
+  "events": [
+    {
+      "at": 1,
+      "event": "spotted"
+    },
+    {
+      "at": 2.2,
+      "event": "hidden"
+    },
+    {
+      "at": 4.5,
+      "event": "spotted"
+    },
+    {
+      "at": 5.3,
+      "event": "spotted"
+    },
+    {
+      "at": 10.2,
+      "event": "escaped"
+    }
+  ]
+}

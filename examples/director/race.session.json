@@ -1,0 +1,39 @@
+{
+  "title": "弯道脉冲",
+  "brief": "短点加速时保留跑车巡航律动。持续蓄力后在下个小节送入鼓和亮色声部，冲线后落到收束音色。",
+  "audio": "race.score.json",
+  "baseline": "race.a.json",
+  "project": "race.b.json",
+  "take": "race.take.json",
+  "eventLabels": {
+    "charge": "按下加速",
+    "release": "松开加速",
+    "finish": "冲过终点"
+  },
+  "checks": [
+    {
+      "label": "轻点加速期间，鼓保持静音",
+      "type": "ceiling",
+      "track": "drums",
+      "from": 0.8,
+      "to": 1.5,
+      "max": 0.001
+    },
+    {
+      "label": "长蓄力在第 5 秒进鼓",
+      "type": "cue",
+      "track": "drums",
+      "at": 5,
+      "target": 0.96,
+      "tolerance": 0.002
+    },
+    {
+      "label": "冲线收束落在新小节",
+      "type": "cue",
+      "track": "color",
+      "at": 8.333333333333334,
+      "target": 0.93,
+      "tolerance": 0.002
+    }
+  ]
+}

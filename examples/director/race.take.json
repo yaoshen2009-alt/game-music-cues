@@ -1,0 +1,22 @@
+{
+  "name": "弯道脉冲试玩记录",
+  "duration": 11,
+  "events": [
+    {
+      "at": 0.8,
+      "event": "charge"
+    },
+    {
+      "at": 1.5,
+      "event": "release"
+    },
+    {
+      "at": 3,
+      "event": "charge"
+    },
+    {
+      "at": 7.1,
+      "event": "finish"
+    }
+  ]
+}

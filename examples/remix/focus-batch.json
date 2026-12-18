@@ -1,0 +1,22 @@
+{
+  "music": "full-mix.wav",
+  "targetMargin": 2,
+  "minMusic": 20,
+  "cases": [
+    {
+      "title": "守夜人 · 完整对白",
+      "voice": "npc-line.wav",
+      "at": 1.2,
+      "seconds": 8,
+      "language": "中文 (zh-CN)"
+    },
+    {
+      "title": "守夜人 · 模拟提前恢复",
+      "voice": "npc-line.wav",
+      "at": 1.2,
+      "release": 5.2,
+      "seconds": 8,
+      "language": "中文 (zh-CN)"
+    }
+  ]
+}

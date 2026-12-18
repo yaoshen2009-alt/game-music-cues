@@ -1,0 +1,18 @@
+{
+  "title": "玻璃星图",
+  "bpm": 90, "beatsPerBar": 3, "bars": 4, "root": 7, "mode": "major", "palette": "puzzle",
+  "notes": [
+    {"beat": 0, "duration": 0.78, "pitch": 71, "velocity": 0.79},
+    {"beat": 1, "duration": 0.39, "pitch": 74, "velocity": 0.60},
+    {"beat": 1.5, "duration": 1.12, "pitch": 79, "velocity": 0.88},
+    {"beat": 3, "duration": 0.86, "pitch": 76, "velocity": 0.80},
+    {"beat": 4, "duration": 1.38, "pitch": 74, "velocity": 0.72},
+    {"beat": 5.5, "duration": 0.35, "pitch": 71, "velocity": 0.54},
+    {"beat": 6, "duration": 0.78, "pitch": 72, "velocity": 0.82},
+    {"beat": 7, "duration": 0.38, "pitch": 76, "velocity": 0.62},
+    {"beat": 7.5, "duration": 1.15, "pitch": 79, "velocity": 0.89},
+    {"beat": 9, "duration": 0.87, "pitch": 74, "velocity": 0.80},
+    {"beat": 10, "duration": 0.45, "pitch": 71, "velocity": 0.66},
+    {"beat": 10.5, "duration": 1.13, "pitch": 67, "velocity": 0.77}
+  ]
+}
